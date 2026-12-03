@@ -89,7 +89,8 @@ export const FAQS = [
   { q: 'Who can participate?', a: 'Any college student with a valid ID. Teams of 2–4 members. Cross-college teams are welcome.' },
   { q: 'Is there a registration fee?', a: 'None. Food, drinks and Wi-Fi are on us. Just bring your laptop and charger.' },
   { q: 'Do I need to be an expert?', a: 'Not at all. Mentors and workshops are there to help first-timers.' },
-  { q: 'Can I start building before the event?', a: 'Ideation is fine, but all code must be written on the day.' },
+  { q: 'Can I start building before the event?', a: 'Ideation is fine, but all code must be written during the 36 hours.' },
+  { q: 'Is it overnight?', a: 'Yes. It runs for 36 hours straight, with a quiet zone for naps and food through the night.' },
   { q: 'What should I bring?', a: 'Laptop, chargers, college ID, and an unreasonable amount of ambition.' },
   { q: 'How is judging done?', a: 'Innovation, technical depth, design, impact and pitch, each scored by a panel of industry and faculty judges.' },
 ]
