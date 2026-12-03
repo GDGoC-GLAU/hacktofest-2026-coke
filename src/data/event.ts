@@ -97,4 +97,4 @@ export const FAQS = [
 
 export const SPONSORS = ['Your Brand Here', 'Sponsor Slot', 'Sponsor Slot', 'Sponsor Slot', 'Sponsor Slot', 'Sponsor Slot'] // TODO
 
-export const MARQUEE = ['15 FEB 2027', 'ZERO SUGAR', 'FULL STACK', '₹1L+ IN PRIZES', 'FREE FOOD', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
+export const MARQUEE = ['15–16 FEB 2027', '36 HOURS', 'ZERO SUGAR', 'FULL STACK', '₹1L+ IN PRIZES', 'FREE FOOD', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
