@@ -37,3 +37,30 @@ const PROFILE: [number, number][] = [
   [0, 1.905],
 ]
 
+const textures = new Map<ThemeName, THREE.CanvasTexture>()
+
+/** One label texture per colourway, shared by every can that uses it. */
+export function labelTexture(theme: ThemeName) {
+  const hit = textures.get(theme)
+  if (hit) return hit
+  const w = 2048
+  const h = Math.round((w * LABEL_H) / (Math.PI * 2 * R))
+  const tex = new THREE.CanvasTexture(paintLabel(w, h, 1, THEMES[theme], 1))
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 8
+  textures.set(theme, tex)
+  // repaint once the webfonts are in, so the wordmark uses Archivo
+  document.fonts?.ready.then(() => {
+    tex.image = paintLabel(w, h, 1, THEMES[theme], 1)
+    tex.needsUpdate = true
+  })
+  return tex
+}
+
+const metal = new THREE.MeshStandardMaterial({ color: '#c9cdd3', metalness: 1, roughness: 0.28, side: THREE.DoubleSide })
+const shellGeo = new THREE.LatheGeometry(
+  PROFILE.map(([x, y]) => new THREE.Vector2(x, y)),
+  96,
+)
+const labelGeo = new THREE.CylinderGeometry(R + 0.002, R + 0.002, LABEL_H, 128, 1, true)
+
