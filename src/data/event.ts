@@ -7,9 +7,10 @@ export const EVENT = {
   tagline: 'Zero sugar. Full stack.',
   organizer: 'GDG on Campus · GLA University',
   venue: 'GLA University, Mathura', // TODO: exact hall / block
-  // TODO: confirm start time (IST)
-  startsAt: '2027-02-15T09:00:00+05:30',
-  dateLabel: '15 Feb 2027',
+  // TODO: confirm timings (IST). 36 hours of hacking, start to code freeze.
+  startsAt: '2027-02-15T08:00:00+05:30',
+  endsAt: '2027-02-16T20:00:00+05:30',
+  dateLabel: '15–16 Feb 2027',
   // Flip to true when sign-ups open. While false, every Register button shows
   // "Sign-ups opening soon" and /register shows a notice instead of the form.
   registrationOpen: false,
