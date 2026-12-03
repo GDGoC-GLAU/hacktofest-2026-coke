@@ -1407,6 +1407,38 @@ h3 {
   }
 }
 
+/* socials */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.socials-center {
+  justify-content: center;
+  margin-top: 22px;
+}
+.social {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: inherit !important;
+}
+.social:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white) !important;
+}
+.closed-card .social {
+  color: var(--ink) !important;
+}
+.closed-card .social:hover {
+  color: var(--white) !important;
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
