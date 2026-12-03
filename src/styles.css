@@ -394,6 +394,43 @@ h3 {
   50% { opacity: 0.2; }
 }
 
+/* countdown */
+.countdown {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(68px, 1fr));
+  gap: 10px;
+}
+.cd-cell {
+  display: grid;
+  justify-items: center;
+  padding: 12px 10px 10px;
+  border-radius: var(--r);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 18px -14px rgba(17, 18, 20, 0.6);
+}
+.cd-num {
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 900;
+  font-size: clamp(34px, 4.6vw, 50px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.cd-cell:last-child .cd-num {
+  color: var(--red);
+}
+.cd-label {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.countdown-live {
+  font-weight: 700;
+  color: var(--red);
+}
+
 /* ---------- marquee ---------- */
 .marquee {
   position: relative;
