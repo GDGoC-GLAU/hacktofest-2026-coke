@@ -1,0 +1,67 @@
+/* ============ HACKTOPUS — chilled aluminium ============ */
+:root {
+  --silver: #e8eaed;
+  --silver-2: #d9dce0;
+  --silver-3: #c3c8ce;
+  --steel: #8a9098;
+  --ink: #111214;
+  --ink-2: #2a2d31;
+  --muted: #5c626a;
+  --red: #e4002b;
+  --red-dark: #b8001f;
+  --white: #ffffff;
+  --line: rgba(17, 18, 20, 0.12);
+  --display: 'Archivo', 'Arial Narrow', sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --r: 10px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 3px),
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 255, 255, 0.95), transparent 60%),
+    radial-gradient(900px 700px at -10% 40%, rgba(255, 255, 255, 0.7), transparent 60%),
+    linear-gradient(180deg, #eef0f2 0%, #e1e4e8 50%, #d5d9de 100%);
+  background-attachment: fixed;
+}
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+a {
+  color: var(--red);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1;
+}
+.red-text {
+  color: var(--red);
+}
