@@ -337,3 +337,59 @@ h3 {
     display: block;
   }
 }
+
+/* ---------- buttons ---------- */
+.btn {
+  --pad: 15px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: var(--pad);
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: 0;
+}
+.btn i {
+  font-style: normal;
+}
+.btn-red {
+  color: var(--white);
+  background: var(--red);
+  box-shadow: 0 10px 24px -12px rgba(228, 0, 43, 0.9);
+}
+.btn-red:hover {
+  background: var(--red-dark);
+}
+.btn-ghost {
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn-block {
+  width: 100%;
+}
+.btn-closed {
+  color: var(--ink);
+  background: var(--white);
+  border: 2px dashed var(--red);
+  cursor: not-allowed;
+}
+.closed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: blink 1.4s steps(2) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
