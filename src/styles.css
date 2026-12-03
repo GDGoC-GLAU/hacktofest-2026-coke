@@ -917,6 +917,53 @@ h3 {
   }
 }
 
+/* steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+.step {
+  padding: 22px 24px 0 0;
+  border-right: 1px solid var(--line);
+  margin-right: 24px;
+}
+.step:last-child {
+  border-right: 0;
+}
+.step-n {
+  display: block;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--red);
+}
+.step h3 {
+  margin: 12px 0 6px;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 32px;
+  text-transform: uppercase;
+}
+.step p {
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+  }
+  .step {
+    border-right: 0;
+  }
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
