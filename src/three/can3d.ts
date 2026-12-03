@@ -223,3 +223,9 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
   }
 }
 
+/** Gentle bob and sway, like a can hanging in water. */
+export function float(obj: THREE.Object3D, t: number, seed = 0, amount = 1) {
+  obj.position.y = Math.sin(t * 1.3 + seed) * 0.08 * amount
+  obj.rotation.x = Math.sin(t * 0.9 + seed * 2) * 0.08 * amount
+  obj.rotation.z = Math.cos(t * 0.8 + seed) * 0.06 * amount
+}
