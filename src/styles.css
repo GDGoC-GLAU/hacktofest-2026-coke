@@ -438,10 +438,31 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 40px;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 120px clamp(18px, 5vw, 64px) 60px;
+  padding: 80px clamp(18px, 5vw, 64px);
+}
+.hero3d-heading {
+  font-size: clamp(48px, 6.4vw, 96px);
+}
+.hero3d-copy .lead {
+  margin-top: 22px;
+}
+.hero3d-mobile-can {
+  display: none;
+}
+@media (max-width: 899px) {
+  .hero3d-wrap {
+    display: none;
+  }
+  .hero3d-side {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .hero3d-mobile-can {
+    display: grid;
+    place-items: center;
+  }
 }
 .hero-meta {
   display: flex;
