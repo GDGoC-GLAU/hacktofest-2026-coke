@@ -18,11 +18,13 @@ export default function Countdown({ to, ends }: { to: string; ends?: string }) {
   const end = ends ? new Date(ends).getTime() : Infinity
   const [left, setLeft] = useState(() => diff(target, end))
   useEffect(() => {
-    const id = setInterval(() => setLeft(diff(target)), 1000)
+    const id = setInterval(() => setLeft(diff(target, end)), 1000)
     return () => clearInterval(id)
-  }, [target])
+  }, [target, end])
 
-  if (left.done) return <p className="countdown-live">The can is open. Hacking is live.</p>
+  if (left.done) {
+    return <p className="countdown-live">{left.over ? "That's a wrap. See you next year." : 'The can is open. Hacking is live.'}</p>
+  }
 
   const cells: [number, string][] = [
     [left.days, 'Days'],
