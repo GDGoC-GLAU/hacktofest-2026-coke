@@ -45,12 +45,12 @@ export interface ScheduleItem {
 export const SCHEDULE: { day: string; subtitle: string; items: ScheduleItem[] }[] = [
   {
     day: '15 Feb',
-    subtitle: 'Hack day',
+    subtitle: 'Day 1 · Crack it open',
     items: [
-      { time: '08:00', title: 'Check-in', detail: 'ID verification, swag kits handed out.' },
-      { time: '09:00', title: 'Opening ceremony', detail: 'Welcome from the GDG team, rules and problem statements.' },
-      { time: '09:30', title: 'Crack it open', detail: 'Hacking starts. Mentors walk the floor all day.' },
-      { time: '12:00', title: 'Workshop · Gemini API', detail: 'Hands-on session on building with Google AI.' },
+      { time: '07:00', title: 'Check-in', detail: 'ID verification, swag kits and table allotment.' },
+      { time: '07:30', title: 'Opening ceremony', detail: 'Welcome from the GDG team, rules and problem statements.' },
+      { time: '08:00', title: 'Hacking starts', detail: 'The 36-hour clock starts. Mentors walk the floor.' },
+      { time: '11:00', title: 'Workshop · Gemini API', detail: 'Hands-on session on building with Google AI.' },
       { time: '13:00', title: 'Lunch', detail: 'Refuel. Refill. Re-fizz.' },
       { time: '15:00', title: 'Mentor check-in', detail: 'Progress review and pitch tips.' },
       { time: '18:00', title: 'Code freeze', detail: 'Submissions close. Hands off keyboards.' },
