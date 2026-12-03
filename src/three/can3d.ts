@@ -64,3 +64,29 @@ const shellGeo = new THREE.LatheGeometry(
 )
 const labelGeo = new THREE.CylinderGeometry(R + 0.002, R + 0.002, LABEL_H, 128, 1, true)
 
+function tabGeometry() {
+  const len = 0.3
+  const wid = 0.15
+  const r = wid / 2
+  const s = new THREE.Shape()
+  s.absarc(0, 0, r, Math.PI, 0, true)
+  s.lineTo(r, -len + r)
+  s.absarc(0, -len + r, r, 0, Math.PI, true)
+  s.lineTo(-r, 0)
+  const hole = new THREE.Path()
+  const hr = r * 0.55
+  const hy = -len * 0.62
+  hole.absarc(0, hy + hr * 0.4, hr, Math.PI, 0, true)
+  hole.lineTo(hr, hy - hr * 0.4)
+  hole.absarc(0, hy - hr * 0.4, hr, 0, Math.PI, true)
+  hole.lineTo(-hr, hy + hr * 0.4)
+  s.holes.push(hole)
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.008, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.003, bevelSegments: 2 })
+  g.rotateX(-Math.PI / 2)
+  return g
+}
+const tabGeo = tabGeometry()
+const rivetGeo = new THREE.CylinderGeometry(0.03, 0.034, 0.02, 24)
+const scoreGeo = new THREE.TorusGeometry(1, 0.012, 6, 48)
+const scoreMat = new THREE.MeshStandardMaterial({ color: '#7d838b', metalness: 1, roughness: 0.5 })
+
