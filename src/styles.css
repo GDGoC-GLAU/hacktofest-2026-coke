@@ -475,6 +475,21 @@ h3 {
   to { transform: translateX(-50%); }
 }
 
+/* reveal */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-up { transform: translateY(40px); }
+.reveal-left { transform: translateX(-50px); }
+.reveal-right { transform: translateX(50px); }
+.reveal-zoom { transform: scale(0.92); }
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
