@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 
-function diff(target: number) {
-  const ms = Math.max(0, target - Date.now())
+function diff(target: number, end: number) {
+  const now = Date.now()
+  const ms = Math.max(0, target - now)
   return {
     days: Math.floor(ms / 86_400_000),
     hours: Math.floor(ms / 3_600_000) % 24,
     mins: Math.floor(ms / 60_000) % 60,
     secs: Math.floor(ms / 1000) % 60,
     done: ms === 0,
+    over: now > end,
   }
 }
 
