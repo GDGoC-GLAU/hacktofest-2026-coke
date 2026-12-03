@@ -43,7 +43,7 @@ export default function Home() {
           </p>
         </div>
         <div className="hero-can">
-          <Can width={210} />
+          <Can width={180} />
         </div>
       </section>
 
@@ -109,7 +109,7 @@ export default function Home() {
           </ol>
         </div>
         <Reveal variant="zoom" className="shake-can">
-          <Can width={250} showGauge />
+          <Can width={200} showGauge />
         </Reveal>
       </section>
 
