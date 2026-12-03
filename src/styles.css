@@ -394,6 +394,112 @@ h3 {
   50% { opacity: 0.2; }
 }
 
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 120px clamp(18px, 5vw, 64px) 60px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0;
+  animation: rise 0.7s 1s forwards;
+}
+.tag {
+  padding: 4px 10px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+}
+.hero-title {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(76px, 12.5vw, 196px);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: pre;
+}
+.hero-tag {
+  margin: 18px 0 26px;
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: rise 0.7s 1.9s forwards;
+}
+.countdown,
+.hero-ctas,
+.hero-hint {
+  opacity: 0;
+  animation: rise 0.7s forwards;
+}
+.hero-copy .countdown { animation-delay: 2.1s; }
+.hero-ctas { animation-delay: 2.3s; }
+.hero-hint { animation-delay: 2.6s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.hero-hint {
+  margin: 22px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hero-hint kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--white);
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--ink);
+}
+.hero-can {
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  animation: can-in 1s 1.4s cubic-bezier(0.2, 1.2, 0.4, 1) forwards;
+}
+@keyframes can-in {
+  from { opacity: 0; transform: translateY(80px) rotate(8deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    padding-top: 110px;
+  }
+  .hero-can {
+    order: -1;
+  }
+}
+
 /* countdown */
 .countdown {
   display: inline-grid;
