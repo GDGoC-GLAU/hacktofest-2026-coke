@@ -90,3 +90,43 @@ const rivetGeo = new THREE.CylinderGeometry(0.03, 0.034, 0.02, 24)
 const scoreGeo = new THREE.TorusGeometry(1, 0.012, 6, 48)
 const scoreMat = new THREE.MeshStandardMaterial({ color: '#7d838b', metalness: 1, roughness: 0.5 })
 
+/** Build a can. The returned group's origin is the can's centre. */
+export function createCan(theme: ThemeName = 'diet', scale = 1) {
+  const can = new THREE.Group()
+  can.scale.setScalar(scale)
+  const body = new THREE.Group()
+  body.position.y = -0.975
+  can.add(body)
+
+  body.add(new THREE.Mesh(shellGeo, metal))
+
+  const labelMat = new THREE.MeshStandardMaterial({ map: labelTexture(theme), metalness: 0.55, roughness: 0.24 })
+  const label = new THREE.Mesh(labelGeo, labelMat)
+  label.position.y = LABEL_BOTTOM + LABEL_H / 2
+  // turn the sleeve so the wordmark and front copy face the camera
+  label.rotation.y = -Math.PI * 2 * 0.36
+  body.add(label)
+
+  const lid = 1.907
+  const tab = new THREE.Mesh(tabGeo, metal)
+  tab.position.set(0, lid + 0.004, 0.015)
+  body.add(tab)
+  const rivet = new THREE.Mesh(rivetGeo, metal)
+  rivet.position.set(0, lid + 0.006, 0)
+  body.add(rivet)
+  // scored opening on the far side of the lid
+  const score = new THREE.Mesh(scoreGeo, scoreMat)
+  score.rotation.x = Math.PI / 2
+  score.scale.set(0.12, 0.085, 1)
+  score.position.set(0, lid + 0.002, -0.19)
+  body.add(score)
+
+  return {
+    group: can,
+    setTheme(next: ThemeName) {
+      labelMat.map = labelTexture(next)
+      labelMat.needsUpdate = true
+    },
+  }
+}
+
