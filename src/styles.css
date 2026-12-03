@@ -1017,6 +1017,58 @@ h3 {
   }
 }
 
+/* podium */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto 40px;
+}
+.prize-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 30px 16px;
+  border-radius: var(--r);
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.podium-1st .prize-card {
+  padding-block: 54px;
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--red);
+}
+.prize-place {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.prize-amt {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+}
+.prize-rank {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+@media (max-width: 640px) {
+  .podium {
+    grid-template-columns: 1fr;
+  }
+  .podium-1st {
+    order: -1;
+  }
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
