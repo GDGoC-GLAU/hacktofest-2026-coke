@@ -13,9 +13,10 @@ function diff(target: number, end: number) {
   }
 }
 
-export default function Countdown({ to }: { to: string }) {
+export default function Countdown({ to, ends }: { to: string; ends?: string }) {
   const target = new Date(to).getTime()
-  const [left, setLeft] = useState(() => diff(target))
+  const end = ends ? new Date(ends).getTime() : Infinity
+  const [left, setLeft] = useState(() => diff(target, end))
   useEffect(() => {
     const id = setInterval(() => setLeft(diff(target)), 1000)
     return () => clearInterval(id)
