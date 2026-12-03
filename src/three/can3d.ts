@@ -130,3 +130,96 @@ export function createCan(theme: ThemeName = 'diet', scale = 1) {
   }
 }
 
+/** Whether this browser can give us a WebGL context at all. Checked once. */
+export const hasWebGL = (() => {
+  if (typeof document === 'undefined') return false
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+})()
+
+export interface Stage {
+  renderer: THREE.WebGLRenderer
+  scene: THREE.Scene
+  camera: THREE.PerspectiveCamera
+  /** Runs fn every frame while the canvas is on screen. Returns dispose. */
+  start(fn: (t: number, dt: number) => void): () => void
+}
+
+/** A transparent WebGL stage with studio reflections, sized to its canvas. */
+export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {}): Stage | null {
+  let renderer: THREE.WebGLRenderer
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
+  } catch {
+    return null
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.05
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+
+  const scene = new THREE.Scene()
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  const room = new RoomEnvironment()
+  scene.environment = pmrem.fromScene(room, 0.04).texture
+  scene.environmentIntensity = 1.1
+  room.dispose()
+  pmrem.dispose()
+
+  const key = new THREE.DirectionalLight('#ffffff', 2.2)
+  key.position.set(2, 3, 4)
+  scene.add(key)
+  const rim = new THREE.DirectionalLight('#ffd9df', 1.4)
+  rim.position.set(-3, 1, -2)
+  scene.add(rim)
+
+  const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100)
+  camera.position.set(0, 0, z)
+
+  const resize = () => {
+    const w = canvas.clientWidth
+    const h = canvas.clientHeight
+    if (!w || !h) return
+    renderer.setSize(w, h, false)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
+  }
+  resize()
+  const ro = new ResizeObserver(resize)
+  ro.observe(canvas)
+
+  let visible = true
+  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' })
+  io.observe(canvas)
+
+  return {
+    renderer,
+    scene,
+    camera,
+    start(fn) {
+      let raf = 0
+      let prev = performance.now()
+      const t0 = prev
+      const frame = (now: number) => {
+        raf = requestAnimationFrame(frame)
+        const dt = Math.min(0.05, (now - prev) / 1000)
+        prev = now
+        if (!visible) return
+        fn((now - t0) / 1000, dt)
+        renderer.render(scene, camera)
+      }
+      raf = requestAnimationFrame(frame)
+      return () => {
+        cancelAnimationFrame(raf)
+        ro.disconnect()
+        io.disconnect()
+        renderer.dispose()
+      }
+    },
+  }
+}
+
