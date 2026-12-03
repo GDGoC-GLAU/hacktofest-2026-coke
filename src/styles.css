@@ -393,3 +393,47 @@ h3 {
 @keyframes blink {
   50% { opacity: 0.2; }
 }
+
+/* ---------- marquee ---------- */
+.marquee {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  padding: 14px 0;
+  background: var(--red);
+  transform: rotate(-1.5deg) scale(1.03);
+}
+.marquee-rev {
+  background: var(--ink);
+  transform: rotate(1deg) scale(1.03);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-rev .marquee-track {
+  animation-direction: reverse;
+}
+.marquee span {
+  padding: 0 22px;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--white);
+}
+.marquee b {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 22px;
+  vertical-align: middle;
+  background: currentColor;
+  border-radius: 50%;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
