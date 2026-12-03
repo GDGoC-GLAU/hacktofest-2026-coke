@@ -1345,6 +1345,68 @@ h3 {
   color: var(--muted);
 }
 
+/* register */
+.form-card {
+  padding: clamp(24px, 5vw, 44px);
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -40px rgba(17, 18, 20, 0.6);
+}
+.closed-card {
+  text-align: center;
+}
+.closed-label {
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+.closed-card .muted {
+  margin-top: 22px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.field input,
+.field select {
+  padding: 13px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--silver-3);
+  background: var(--silver);
+  color: var(--ink);
+  font: inherit;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--white);
+}
+.field-err input {
+  border-color: var(--red);
+}
+.field small {
+  color: var(--red);
+}
+.sent {
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
