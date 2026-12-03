@@ -1294,6 +1294,57 @@ h3 {
   }
 }
 
+/* faq */
+.faq {
+  margin-bottom: 10px;
+  border-radius: var(--r);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.faq-open {
+  border-color: var(--ink);
+}
+.faq-q {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-q i {
+  font-style: normal;
+  font-size: 26px;
+  color: var(--red);
+}
+.faq-open .faq-q i {
+  transform: rotate(45deg);
+}
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.faq-open .faq-a {
+  grid-template-rows: 1fr;
+}
+.faq-a > div {
+  overflow: hidden;
+}
+.faq-a p {
+  margin: 0;
+  padding: 0 24px 20px;
+  color: var(--muted);
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
