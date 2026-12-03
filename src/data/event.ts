@@ -29,7 +29,7 @@ export const EVENT = {
 export type SocialId = (typeof EVENT.socials)[number]['id']
 
 export const STATS = [
-  { value: 15, suffix: ' Feb', label: 'one day, fully carbonated' },
+  { value: 36, suffix: ' hrs', label: 'of non-stop hacking' },
   { value: 500, suffix: '+', label: 'hackers' }, // TODO
   { value: 1, prefix: '₹', suffix: 'L+', label: 'in prizes' }, // TODO
   { value: 0, suffix: 'g', label: 'sugar. all caffeine.' },
