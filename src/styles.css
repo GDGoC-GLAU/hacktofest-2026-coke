@@ -1100,6 +1100,40 @@ h3 {
   margin: 0 auto 30px;
 }
 
+/* ---------- inner pages ---------- */
+.page-hero {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 160px 20px 30px;
+  text-align: center;
+}
+.page-title {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(64px, 11vw, 150px);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+.page-hero-line {
+  height: 6px;
+  width: 0;
+  margin: 28px auto 0;
+  background: var(--red);
+  animation: line 0.9s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes line {
+  to { width: 120px; }
+}
+.notfound {
+  min-height: 80vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
