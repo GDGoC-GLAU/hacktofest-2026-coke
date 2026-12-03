@@ -1091,6 +1091,15 @@ h3 {
   color: var(--ink);
 }
 
+/* final CTA */
+.final-cta {
+  text-align: center;
+}
+.final-cta .lead {
+  max-width: 560px;
+  margin: 0 auto 30px;
+}
+
 /* ---------- footer ---------- */
 .footer {
   position: relative;
