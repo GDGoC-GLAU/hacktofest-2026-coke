@@ -670,9 +670,6 @@ h3 {
   20% { opacity: 1; }
   100% { transform: translate(-50%, -60px) scale(1.15) rotate(4deg); opacity: 0; }
 }
-.gauge-label {
-  font-size: 13px;
-}
 .gauge-track {
   height: 10px;
   border-radius: 999px;
