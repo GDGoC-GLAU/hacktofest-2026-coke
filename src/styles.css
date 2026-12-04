@@ -1681,6 +1681,10 @@ section[id] {
   line-height: 0.9;
   color: var(--red);
 }
+.prize-big-1st .prize-amt,
+.prize-big-2nd .prize-amt {
+  color: var(--white);
+}
 .prize-big-1st li::marker {
   color: var(--white);
 }
