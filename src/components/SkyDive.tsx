@@ -89,6 +89,7 @@ function cloud(tex: THREE.Texture[], tint: THREE.Color, under: THREE.Color) {
     )
     m.scale.set(s * (1.05 + Math.random() * 0.25), s, 1)
     m.position.set(x, y, z)
+    m.userData.opacity = opacity
     g.add(m)
   }
   const width = 7 + Math.random() * 3
@@ -229,6 +230,12 @@ export default function SkyDive({ sentence }: { sentence: string }) {
         const p = (t / 6 + i * 0.5) % 1
         c.position.set(xy(D).x - Math.cos(ANGLE) * D * 2 * p, xy(D).y + Math.sin(ANGLE) * D * 2 * p, 0)
       })
+      // puffs that reach the camera fade out instead of being sliced flat by it
+      for (const c of [c1, c2])
+        for (const m of c.children as THREE.Sprite[]) {
+          const z = clouds.position.z + m.position.z
+          m.material.opacity = m.userData.opacity * Math.max(0, Math.min(1, (stage.camera.position.z - 1 - z) / 2))
+        }
       if (reduced) return
       can.group.rotation.y = (t / 1.7) * Math.PI * 2
       float(floater, t * 3, 2, 1.6)
