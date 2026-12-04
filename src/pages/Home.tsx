@@ -30,33 +30,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="hero-meta">
-            <span className="tag">{EVENT.dateLabel}</span>
-            <span>{EVENT.venue}</span>
-          </p>
-          <h1 className="hero-title">
-            <ScrambleText text={EVENT.name} delay={1200} />
-          </h1>
-          <p className="hero-tag">
-            Zero sugar. <span className="red-text">Full stack.</span>
-          </p>
-          <Countdown to={EVENT.startsAt} />
-          <div className="hero-ctas">
-            <RegisterButton />
-            <Link className="btn btn-ghost" to="/schedule">
-              See the schedule
-            </Link>
-          </div>
-          <p className="hero-hint">
-            <kbd>Click</kbd> anywhere for fizz · <kbd>Hold</kbd> to build foam · <kbd>Drag</kbd> the can
-          </p>
-        </div>
-        <div className="hero-can">
-          <Can width={180} />
-        </div>
-      </section>
+      <Hero />
 
       <Marquee items={MARQUEE} />
 
