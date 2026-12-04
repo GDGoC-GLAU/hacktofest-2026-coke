@@ -27,19 +27,27 @@ export default function Countdown({ to, ends }: { to: string; ends?: string }) {
   }
 
   const cells: [number, string][] = [
-    [left.days, 'Days'],
-    [left.hours, 'Hours'],
-    [left.mins, 'Minutes'],
-    [left.secs, 'Seconds'],
+    [left.days, 'days'],
+    [left.hours, 'hrs'],
+    [left.mins, 'min'],
+    [left.secs, 'sec'],
   ]
   return (
-    <div className="countdown" role="timer" aria-label="Time until the hackathon starts">
-      {cells.map(([v, label]) => (
-        <div className="cd-cell" key={label}>
-          <span className="cd-num" key={v}>
-            {String(v).padStart(2, '0')}
+    <div className="countdown" role="timer" aria-label={`${left.days} days, ${left.hours} hours and ${left.mins} minutes to go`}>
+      {cells.map(([v, unit], i) => (
+        <div className="cd-group" key={unit} aria-hidden="true">
+          {i > 0 && <span className="cd-sep">:</span>}
+          <span className="cd-cell">
+            <span className="cd-num">
+              {[...String(v).padStart(2, '0')].map((d, j, all) => (
+                // keyed on the digit so only the ones that change roll in
+                <span className="cd-digit" key={`${all.length - j}-${d}`}>
+                  {d}
+                </span>
+              ))}
+            </span>
+            <span className="cd-unit">{unit}</span>
           </span>
-          <span className="cd-label">{label}</span>
         </div>
       ))}
     </div>
