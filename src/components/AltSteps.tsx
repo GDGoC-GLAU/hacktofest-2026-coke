@@ -1,0 +1,102 @@
+import { useEffect, useRef } from 'react'
+import * as THREE from 'three'
+import { createCan, createStage, float, hasWebGL } from '../three/can3d'
+import { gsap } from '../three/gsap'
+import type { ThemeName } from '../three/label'
+import { usePrefersReducedMotion } from './hooks'
+
+export interface Step {
+  title: string
+  detail: string
+}
+
+const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold']
+const COLORS = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf']
+
+/**
+ * One screen per step, text alternating sides. A single can stays pinned in
+ * view and swings across to whichever side is empty, changing its label and
+ * the section colour as each step arrives.
+ */
+export default function AltSteps({ steps }: { steps: Step[] }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const canvas = canvasRef.current
+    if (!section || !canvas) return
+    const wide = window.matchMedia('(min-width: 860px)').matches
+
+    const stage = createStage(canvas, { fov: 30, z: 6.4 })
+    if (!stage) return
+    const holder = new THREE.Group()
+    const floater = new THREE.Group()
+    const can = createCan(THEMES[0])
+    floater.add(can.group)
+    holder.add(floater)
+    stage.scene.add(holder)
+    holder.position.x = wide ? 1.25 : 0
+    holder.rotation.y = wide ? -0.3 : 0
+
+    let shown = 0
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          onUpdate: (st) => {
+            const i = Math.min(steps.length - 1, Math.round(st.progress * (steps.length - 1)))
+            if (i !== shown) {
+              shown = i
+              can.setTheme(THEMES[i % THEMES.length])
+            }
+          },
+        },
+      })
+      steps.forEach((_, i) => {
+        if (i === 0) return
+        const odd = i % 2 === 1
+        tl.to(holder.position, { x: wide ? (odd ? -1.25 : 1.25) : 0, ease: 'circ.inOut', delay: 0.5 })
+          .to(holder.rotation, { y: wide ? (odd ? 0.4 : -0.4) : 0, ease: 'back.inOut' }, '<')
+          .to(section, { backgroundColor: COLORS[i % COLORS.length] }, '<')
+      })
+    }, section)
+
+    const stop = stage.start((t) => {
+      if (reduced) return
+      float(floater, t * 1.5, 0.4)
+      can.group.rotation.y = t * 0.35
+    })
+    return () => {
+      ctx.revert()
+      stop()
+    }
+  }, [steps, reduced])
+
+  return (
+    <section className="alt" ref={sectionRef} style={{ backgroundColor: COLORS[0] }}>
+      {hasWebGL && (
+        <div className="stage-wrap" aria-hidden="true">
+          <div className="alt-stage">
+            <canvas ref={canvasRef} />
+          </div>
+        </div>
+      )}
+      {steps.map((s, i) => (
+        <div className={`alt-row ${i % 2 ? 'alt-right' : 'alt-left'}`} key={s.title}>
+          <div className="alt-card">
+            <p className="kicker">
+              Step {String(i + 1).padStart(2, '0')} of {String(steps.length).padStart(2, '0')}
+            </p>
+            <h2 className="section-title">{s.title}</h2>
+            <p className="lead">{s.detail}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
