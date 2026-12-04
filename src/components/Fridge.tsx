@@ -74,7 +74,7 @@ export default function Fridge() {
         gsap
           .timeline({ onComplete: () => (busy.current = false) })
           .to(spinner.rotation, { y: `${dir > 0 ? '-' : '+'}=${Math.PI * 2 * SPINS}`, ease: 'power2.inOut', duration: 1 }, 0)
-          .to(section, { backgroundColor: SHELF[next].color, ease: 'power2.inOut', duration: 1 }, 0)
+          .to(section, { backgroundColor: SHELF[next].color, '--glow': SHELF[next].glow, ease: 'power2.inOut', duration: 1 }, 0)
           .to(textRef.current, { y: -14, opacity: 0, duration: 0.2 }, 0)
           .call(
             () => {
