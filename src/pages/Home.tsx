@@ -83,7 +83,7 @@ export default function Home() {
 
       <SkyDive sentence="Crack it open on 15 Feb" />
 
-      <section className="section">
+      <section className="section" id="sponsors">
         <SectionHeading title="Sponsors" sub="Want your brand in front of 600+ builders? Reach out." />
         <div className="sponsors">
           {(SPONSORS.length ? SPONSORS : Array.from({ length: 6 }, () => null)).map((s, i) => (
