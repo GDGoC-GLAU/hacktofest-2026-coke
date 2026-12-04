@@ -64,7 +64,7 @@ export default function Register() {
   if (!EVENT.registrationOpen) {
     return (
       <>
-        <PageHero kicker="Register" title="Sign-ups are closed" sub="Registration opens soon on Devfolio. Only 600 seats, first come first served." />
+        <PageHero title="Sign-ups are closed" sub="Registration opens soon on Devfolio. Only 600 seats, first come first served." />
         <section className="section narrow">
           <Reveal variant="zoom" className="form-card closed-card">
             <p className="closed-label">Hacking begins in</p>
@@ -88,7 +88,7 @@ export default function Register() {
 
   return (
     <>
-      <PageHero kicker="Register" title="Answer the Call" sub="Solo or teams of up to 4. Free entry. Food, stay and glory included." />
+      <PageHero title="Answer the Call" sub="Solo or teams of up to 4. Free entry. Food, stay and glory included." />
       <section className="section narrow">
         <Reveal variant="zoom" className="form-card">
           {sent ? (

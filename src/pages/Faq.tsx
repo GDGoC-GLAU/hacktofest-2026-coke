@@ -7,7 +7,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
     <>
-      <PageHero kicker="FAQ" title="Fine Print" sub="Everything you want to know before you crack one open." />
+      <PageHero title="Fine Print" sub="Everything you want to know before you crack one open." />
       <section className="section narrow">
         {FAQS.map((f, i) => {
           const isOpen = open === i

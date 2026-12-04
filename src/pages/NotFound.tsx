@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 export default function NotFound() {
   return (
     <section className="page-hero notfound">
-      <p className="kicker">Error 404</p>
       <h1 className="mega">
         THIS CAN IS
         <br />

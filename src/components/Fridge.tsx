@@ -134,7 +134,6 @@ export default function Fridge() {
         <path className="ring-inner" d={INNER} />
       </svg>
       <div className="fridge-head">
-        <p className="kicker kicker-light">The prizes</p>
         <h2 className="section-title">What's in the fridge</h2>
       </div>
       <div className="fridge-row">
