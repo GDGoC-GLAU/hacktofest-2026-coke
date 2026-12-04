@@ -1689,6 +1689,9 @@ section[id] {
   margin: 14px 0 0;
   padding-left: 18px;
 }
+.prize-big-2nd li::marker {
+  color: #ff3355;
+}
 .prize-big-1st li::marker {
   color: var(--white);
 }
