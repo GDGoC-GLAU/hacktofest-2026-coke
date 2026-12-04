@@ -985,6 +985,59 @@ h3 {
   text-align: center;
 }
 
+/* alternating steps with the pinned can */
+.alt {
+  position: relative;
+  z-index: 2;
+}
+.alt-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.alt-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.alt-row {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 5vw, 64px);
+}
+.alt-right .alt-card {
+  grid-column: 2;
+}
+.alt-card .section-title {
+  font-size: clamp(48px, 6.5vw, 104px);
+}
+.alt-card .lead {
+  max-width: 34ch;
+  margin-top: 18px;
+}
+@media (max-width: 859px) {
+  .alt-row {
+    grid-template-columns: 1fr;
+  }
+  .alt-right .alt-card {
+    grid-column: 1;
+  }
+  .alt-card {
+    padding: 22px;
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px);
+  }
+}
+
 }
 
 /* ---------- inner pages ---------- */
