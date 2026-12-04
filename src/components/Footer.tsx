@@ -26,6 +26,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="footer-h">Navigate</p>
+          <Link to="/#tracks">Tracks</Link>
           <Link to="/schedule">Schedule</Link>
           <Link to="/prizes">Prizes</Link>
           <Link to="/faq">FAQ</Link>
