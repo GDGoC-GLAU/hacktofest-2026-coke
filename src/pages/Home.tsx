@@ -21,6 +21,13 @@ const STEPS = [
 ]
 
 export default function Home() {
+  // the page fades in and fonts swap after mount; re-measure the scroll scenes once things settle
+  useEffect(() => {
+    const id = setTimeout(() => ScrollTrigger.refresh(), 900)
+    document.fonts?.ready.then(() => ScrollTrigger.refresh())
+    return () => clearTimeout(id)
+  }, [])
+
   return (
     <>
       <section className="hero">
