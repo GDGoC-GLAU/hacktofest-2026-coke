@@ -31,8 +31,8 @@ export const THEMES = {
     panel: '#2a2d31',
   },
   zero: {
-    base: ['#161618', '#0a0a0b'],
-    brush: ['#2a2b2e', '#000000'],
+    base: ['#141414', '#050505'],
+    brush: ['#2b2b2b', '#000000'],
     band: '#e10f2f',
     wordA: '#e10f2f',
     wordB: '#f4f4f2',
