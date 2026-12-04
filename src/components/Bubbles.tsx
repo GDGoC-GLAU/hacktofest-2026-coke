@@ -56,13 +56,12 @@ export default function Bubbles() {
     const ambient = (anywhere: boolean) =>
       make(Math.random() * w, anywhere ? Math.random() * h : h + 10 + Math.random() * 40, 1.2 + Math.pow(Math.random(), 2.2) * 9)
 
+    const baseCount = () => Math.min(260, Math.floor((w * h) / 7000))
     const { ctx, dispose } = fitCanvas(canvas, (cw, ch) => {
       w = cw
       h = ch
-      const count = Math.min(260, Math.floor((w * h) / 7000))
-      bubbles = Array.from({ length: count }, () => ambient(true))
+      bubbles = Array.from({ length: baseCount() }, () => ambient(true))
     })
-    const baseCount = () => Math.min(260, Math.floor((w * h) / 7000))
 
     const pointer = { x: -9999, y: -9999, down: false, downAt: 0 }
     let scrollBoost = 0
@@ -110,34 +109,39 @@ export default function Bubbles() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('fizz', onFizz)
 
+    // every bubble is the same picture at a different size: draw it once, then stamp it
+    const sprite = document.createElement('canvas')
+    {
+      const S = 64
+      const r = S / 2 - 2
+      sprite.width = sprite.height = S
+      const g = sprite.getContext('2d')!
+      const c = S / 2
+      g.globalAlpha = 0.55
+      g.fillStyle = 'rgba(255,255,255,0.35)'
+      g.beginPath()
+      g.arc(c, c, r, 0, Math.PI * 2)
+      g.fill()
+      g.lineWidth = r * 0.12
+      g.globalAlpha = 0.5
+      g.strokeStyle = '#7b828b'
+      g.beginPath()
+      g.arc(c, c, r, -0.2, Math.PI * 0.9)
+      g.stroke()
+      g.globalAlpha = 0.9
+      g.strokeStyle = '#ffffff'
+      g.beginPath()
+      g.arc(c, c, r, Math.PI, Math.PI * 1.75)
+      g.stroke()
+      g.globalAlpha = 0.95
+      g.fillStyle = '#ffffff'
+      g.beginPath()
+      g.arc(c - r * 0.38, c - r * 0.38, r * 0.2, 0, Math.PI * 2)
+      g.fill()
+    }
     const drawBubble = (b: Bubble) => {
-      const { x, y, r } = b
-      // soft body
-      ctx.globalAlpha = 0.55
-      ctx.fillStyle = 'rgba(255,255,255,0.35)'
-      ctx.beginPath()
-      ctx.arc(x, y, r, 0, Math.PI * 2)
-      ctx.fill()
-      // rim: dark on the lower-right, bright on the upper-left
-      ctx.globalAlpha = 0.5
-      ctx.lineWidth = Math.max(0.8, r * 0.12)
-      ctx.strokeStyle = '#7b828b'
-      ctx.beginPath()
-      ctx.arc(x, y, r, -0.2, Math.PI * 0.9)
-      ctx.stroke()
-      ctx.globalAlpha = 0.9
-      ctx.strokeStyle = '#ffffff'
-      ctx.beginPath()
-      ctx.arc(x, y, r, Math.PI, Math.PI * 1.75)
-      ctx.stroke()
-      // specular glint
-      if (r > 3) {
-        ctx.globalAlpha = 0.95
-        ctx.fillStyle = '#ffffff'
-        ctx.beginPath()
-        ctx.arc(x - r * 0.38, y - r * 0.38, r * 0.2, 0, Math.PI * 2)
-        ctx.fill()
-      }
+      const d = b.r * 2 * (32 / 30)
+      ctx.drawImage(sprite, b.x - d / 2, b.y - d / 2, d, d)
     }
 
     let raf = 0
@@ -149,6 +153,7 @@ export default function Bubbles() {
       t += 0.016 * dt
       scrollBoost *= Math.pow(0.95, dt)
       ctx.clearRect(0, 0, w, h)
+      ctx.globalAlpha = 1
 
       const holding = pointer.down && now - pointer.downAt > 120
       const charge = holding ? Math.min(1, (now - pointer.downAt - 120) / 1500) : 0

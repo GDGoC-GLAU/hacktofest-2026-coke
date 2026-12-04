@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { createCan, createStage, float, hasWebGL } from '../three/can3d'
-import { gsap } from '../three/gsap'
+import { gsap, SCRUB } from '../three/gsap'
 import { usePrefersReducedMotion } from './hooks'
 
 const ANGLE = (75 * Math.PI) / 180
@@ -131,7 +131,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
 
     const ctx = gsap.context(() => {
       gsap
-        .timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.5 } })
+        .timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: SCRUB } })
         .to(section, { backgroundColor: '#cfe2ec', duration: 0.1 })
         .to(clouds.position, { z: 0, duration: 0.3 }, 0)
         .to(holder.position, { x: 0, y: 0, duration: 0.3, ease: 'back.out(1.7)' })

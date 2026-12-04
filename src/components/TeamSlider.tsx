@@ -36,10 +36,16 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     let prev = performance.now()
     let raf = 0
     const drift = reduced ? 0 : -28 // px per second
-    const setWidth = () => tr.scrollWidth / COPIES
+    // measure once (and on resize), never inside the frame loop
+    let setW = tr.scrollWidth / COPIES
+    const ro = new ResizeObserver(() => (setW = tr.scrollWidth / COPIES))
+    ro.observe(tr)
+    let onScreen = true
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting))
+    io.observe(vp)
 
     const wrap = () => {
-      const w = setWidth()
+      const w = setW
       if (!w) return
       x = (((x % w) - w) % w) // keep x in (-w, 0]
     }
@@ -47,6 +53,8 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000)
       prev = now
+      raf = requestAnimationFrame(frame)
+      if (!onScreen) return
       if (!dragging) {
         x += vel * dt
         vel *= Math.pow(0.04, dt) // fling decays over about a second
@@ -54,7 +62,6 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       }
       wrap()
       tr.style.transform = `translate3d(${x}px,0,0)`
-      raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
 
@@ -116,6 +123,8 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     vp.addEventListener('focusin', focus)
     return () => {
       cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
       vp.removeEventListener('pointerdown', down)
       vp.removeEventListener('pointermove', move)
       vp.removeEventListener('pointerup', up)

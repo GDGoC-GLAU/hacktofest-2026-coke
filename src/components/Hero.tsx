@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import * as THREE from 'three'
 import { createCan, createStage, float, hasWebGL } from '../three/can3d'
-import { gsap } from '../three/gsap'
+import { gsap, SCRUB } from '../three/gsap'
 import type { ThemeName } from '../three/label'
 import { EVENT } from '../data/event'
 import Can from './Can'
@@ -21,6 +21,7 @@ const CANS: ThemeName[] = ['diet', 'zero', 'classic', 'gold']
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const tintRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function Hero() {
       gsap
         .timeline({
           defaults: { duration: 2 },
-          scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.5 },
+          scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: SCRUB },
         })
         .to(group.rotation, { y: Math.PI * 2 })
         .to(a.holder.position, { x: -0.35, y: -0.55, z: -1.6 }, 0)
@@ -80,7 +81,8 @@ export default function Hero() {
         .to(d.holder.position, { x: 0.2, y: -0.25, z: 0.7 }, 0)
         .to(d.holder.rotation, { z: 0.28 }, 0)
         .to(group.position, { x: 1.55, duration: 3, ease: 'sine.inOut' }, 1.3)
-        .fromTo(section, { backgroundColor: 'rgba(228, 0, 43, 0)' }, { backgroundColor: 'rgba(228, 0, 43, 0.09)', duration: 3 }, 0)
+        // fading a tint layer in is a GPU job; recolouring the section repainted it every frame
+        .fromTo(tintRef.current, { opacity: 0 }, { opacity: 1, duration: 3 }, 0)
     }, section)
 
     // the set leans gently toward the pointer
@@ -106,6 +108,7 @@ export default function Hero() {
 
   return (
     <section className={`hero3d ${hasWebGL ? '' : 'no-webgl'}`} ref={sectionRef}>
+      <div className="hero3d-tint" ref={tintRef} aria-hidden="true" />
       {hasWebGL && (
         <div className="stage-wrap hero3d-wrap" aria-hidden="true">
           <div className="hero3d-stage">

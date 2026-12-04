@@ -34,12 +34,22 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  background: #e1e4e8;
+}
+/* the brushed-metal backdrop lives on its own fixed layer: painted once and
+   composited, instead of repainting the whole page on every scroll frame */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 3px),
     radial-gradient(1200px 600px at 85% -10%, rgba(255, 255, 255, 0.95), transparent 60%),
     radial-gradient(900px 700px at -10% 40%, rgba(255, 255, 255, 0.7), transparent 60%),
     linear-gradient(180deg, #eef0f2 0%, #e1e4e8 50%, #d5d9de 100%);
-  background-attachment: fixed;
+  transform: translateZ(0);
 }
 ::selection {
   background: var(--red);
@@ -180,6 +190,14 @@ h3 {
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   box-shadow: 0 10px 30px -14px rgba(17, 18, 20, 0.35);
+}
+@media (pointer: coarse), (max-width: 859px) {
+  .nav-scrolled .nav-bar,
+  .nav-open .nav-bar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 .brand {
   display: flex;
@@ -407,6 +425,13 @@ h3 {
 }
 .hero3d-wrap {
   z-index: 3;
+}
+.hero3d-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(228, 0, 43, 0.09);
+  opacity: 0;
+  pointer-events: none;
 }
 .hero3d-stage {
   position: sticky;
@@ -1213,8 +1238,8 @@ section[id] {
   .alt-card {
     padding: 22px;
     border-radius: var(--r);
-    background: rgba(255, 255, 255, 0.55);
-    backdrop-filter: blur(14px);
+    /* no blur here: blurring a live 3D canvas every frame is what made phones stutter */
+    background: rgba(255, 255, 255, 0.86);
   }
 }
 
@@ -1260,12 +1285,22 @@ section[id] {
 /* circle badge */
 .circle-text {
   display: block;
+  aspect-ratio: 1;
+}
+.circle-text svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.circle-text .ct-spin {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
 }
 .ct-bg {
   fill: var(--white);
 }
 .ct-spin {
-  transform-origin: 100px 100px;
   animation: ct-spin 14s linear infinite;
 }
 @keyframes ct-spin {

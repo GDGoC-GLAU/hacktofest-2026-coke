@@ -21,6 +21,7 @@ const COLORS = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf', '#f6e1e8']
 export default function AltSteps({ steps, numbered = false, label }: { steps: Step[]; numbered?: boolean; label?: string }) {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const backRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
@@ -62,7 +63,8 @@ export default function AltSteps({ steps, numbered = false, label }: { steps: St
         const odd = i % 2 === 1
         tl.to(holder.position, { x: wide ? (odd ? -1.25 : 1.25) : 0, ease: 'circ.inOut', delay: 0.5 })
           .to(holder.rotation, { y: wide ? (odd ? 0.4 : -0.4) : 0, ease: 'back.inOut' }, '<')
-          .to(section, { backgroundColor: COLORS[i % COLORS.length] }, '<')
+          // only the pinned, screen-sized layer changes colour, not the whole tall section
+          .to(backRef.current, { backgroundColor: COLORS[i % COLORS.length] }, '<')
       })
     }, section)
 
@@ -81,7 +83,7 @@ export default function AltSteps({ steps, numbered = false, label }: { steps: St
     <section className="alt" ref={sectionRef} style={{ backgroundColor: COLORS[0] }} aria-label={label}>
       {hasWebGL && (
         <div className="stage-wrap" aria-hidden="true">
-          <div className="alt-stage">
+          <div className="alt-stage" ref={backRef} style={{ backgroundColor: COLORS[0] }}>
             <canvas ref={canvasRef} />
           </div>
         </div>

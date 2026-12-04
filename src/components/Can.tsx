@@ -384,7 +384,16 @@ export default function Can({ width = 200, onPressure, onCrack }: Props) {
 
     let raf = 0
     let prev = performance.now()
+    // nothing to draw while the can is off screen
+    let onScreen = true
+    const io = new IntersectionObserver(([e]) => (onScreen = e.isIntersecting), { rootMargin: '80px 0px' })
+    io.observe(canvas)
     const frame = (now: number) => {
+      if (!onScreen) {
+        prev = now
+        raf = requestAnimationFrame(frame)
+        return
+      }
       const dt = Math.min(2.5, (now - prev) / 16.67)
       prev = now
       if (!dragging) {
@@ -420,6 +429,7 @@ export default function Can({ width = 200, onPressure, onCrack }: Props) {
       alive = false
       clearTimeout(reseal)
       cancelAnimationFrame(raf)
+      io.disconnect()
       stage.removeEventListener('pointerdown', onDown)
       stage.removeEventListener('pointermove', onMove)
       stage.removeEventListener('pointerup', onUp)

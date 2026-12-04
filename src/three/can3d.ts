@@ -135,41 +135,30 @@ export const hasWebGL = (() => {
   if (typeof document === 'undefined') return false
   try {
     const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+    const gl = c.getContext('webgl2') || c.getContext('webgl')
+    // hand the test context straight back: browsers only allow a handful at once
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !!gl
   } catch {
     return false
   }
 })()
 
 export interface Stage {
-  renderer: THREE.WebGLRenderer
   scene: THREE.Scene
   camera: THREE.PerspectiveCamera
   /** Runs fn every frame while the canvas is on screen. Returns dispose. */
   start(fn: (t: number, dt: number) => void): () => void
 }
 
-/** A transparent WebGL stage with studio reflections, sized to its canvas. */
+/**
+ * A transparent WebGL stage with studio reflections, sized to its canvas.
+ * The renderer is only created once the canvas comes near the screen, so the
+ * page doesn't open every 3D context at once.
+ */
 export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {}): Stage | null {
-  let renderer: THREE.WebGLRenderer
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
-  } catch {
-    return null
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
-  renderer.outputColorSpace = THREE.SRGBColorSpace
-
+  if (!hasWebGL) return null
   const scene = new THREE.Scene()
-  const pmrem = new THREE.PMREMGenerator(renderer)
-  const room = new RoomEnvironment()
-  scene.environment = pmrem.fromScene(room, 0.04).texture
-  scene.environmentIntensity = 1.1
-  room.dispose()
-  pmrem.dispose()
-
   const key = new THREE.DirectionalLight('#ffffff', 2.2)
   key.position.set(2, 3, 4)
   scene.add(key)
@@ -180,24 +169,61 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 100)
   camera.position.set(0, 0, z)
 
+  let renderer: THREE.WebGLRenderer | null = null
+  let failed = false
+  let warm = false
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const boot = () => {
+    if (renderer || failed) return
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
+    } catch {
+      failed = true
+      return
+    }
+    renderer.setPixelRatio(dpr)
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.05
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+    const pmrem = new THREE.PMREMGenerator(renderer)
+    const room = new RoomEnvironment()
+    scene.environment = pmrem.fromScene(room, 0.04).texture
+    scene.environmentIntensity = 1.1
+    room.dispose()
+    pmrem.dispose()
+    // the canvas may already have been measured before the renderer existed: size it now
+    if (w && h) renderer.setSize(w, h, false)
+    warm = true
+  }
+
+  let w = 0
+  let h = 0
   const resize = () => {
-    const w = canvas.clientWidth
-    const h = canvas.clientHeight
-    if (!w || !h) return
-    renderer.setSize(w, h, false)
+    const cw = canvas.clientWidth
+    const ch = canvas.clientHeight
+    if (!cw || !ch || (cw === w && ch === h)) return
+    w = cw
+    h = ch
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    renderer?.setSize(w, h, false)
   }
   resize()
   const ro = new ResizeObserver(resize)
   ro.observe(canvas)
 
-  let visible = true
-  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '100px' })
+  let visible = false
+  // start the renderer while the browser is idle, never in the middle of a scroll;
+  // coming near the screen first is the fallback
+  const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
+  const cic = window.cancelIdleCallback ?? window.clearTimeout
+  const idle = ric(boot, { timeout: 3000 })
+  const near = new IntersectionObserver(([e]) => e.isIntersecting && boot(), { rootMargin: '150% 0px' })
+  near.observe(canvas)
+  const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '60px 0px' })
   io.observe(canvas)
 
   return {
-    renderer,
     scene,
     camera,
     start(fn) {
@@ -208,6 +234,14 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
         raf = requestAnimationFrame(frame)
         const dt = Math.min(0.05, (now - prev) / 1000)
         prev = now
+        if (!renderer) return
+        if (warm) {
+          // one render ahead of time so the shaders are compiled before it scrolls in
+          warm = false
+          fn((now - t0) / 1000, dt)
+          renderer.render(scene, camera)
+          return
+        }
         if (!visible) return
         fn((now - t0) / 1000, dt)
         renderer.render(scene, camera)
@@ -215,9 +249,11 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
       raf = requestAnimationFrame(frame)
       return () => {
         cancelAnimationFrame(raf)
+        cic(idle)
         ro.disconnect()
+        near.disconnect()
         io.disconnect()
-        renderer.dispose()
+        renderer?.dispose()
       }
     },
   }
