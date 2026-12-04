@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import AltSteps from '../components/AltSteps'
+import BigLine from '../components/BigLine'
 import CircleText from '../components/CircleText'
 import CountUp from '../components/CountUp'
 import Fridge from '../components/Fridge'
@@ -11,6 +12,7 @@ import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ShakeStage from '../components/ShakeStage'
 import SkyDive from '../components/SkyDive'
+import StepsRoll from '../components/StepsRoll'
 import TeamSlider from '../components/TeamSlider'
 import { EVENT, MARQUEE, SPONSORS, STATS, TEAM, TRACKS } from '../data/event'
 import { ScrollTrigger } from '../three/gsap'
@@ -57,25 +59,14 @@ export default function Home() {
         </div>
       </section>
 
-      <AltSteps steps={STEPS} />
+      <StepsRoll steps={STEPS} title="How it works" />
 
       <section className="section tracks-head" id="tracks">
         <SectionHeading title="Five tracks" sub="One can per track. Pick your flavour." />
       </section>
       <AltSteps steps={TRACKS.map((t) => ({ title: t.name, detail: t.detail }))} numbered label="Tracks" />
 
-      <section className="bigtext" aria-label="Code that keeps you awake">
-        <h2 className="bigtext-h">
-          <span className="bt-1">Code</span>
-          <span className="bt-row">
-            <span>that</span>
-            <span>keeps</span>
-            <span>you</span>
-          </span>
-          <span className="bt-3">Awake</span>
-        </h2>
-        <CircleText className="bigtext-badge" />
-      </section>
+      <BigLine />
 
       <ShakeStage />
 

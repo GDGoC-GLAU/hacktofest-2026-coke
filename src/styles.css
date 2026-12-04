@@ -1324,29 +1324,114 @@ section[id] {
   background: var(--red);
   color: var(--snow);
 }
-.bigtext-h {
-  display: grid;
-  gap: 3vw;
-  padding: 60px 0;
+/* horizontal sections: a tall section with a pinned screen inside; the track slides sideways */
+.hroll,
+.bigline {
+  position: relative;
+  z-index: 2;
+}
+/* hidden overflow would stop the screen inside from sticking; clip doesn't */
+.bigline {
+  overflow: clip;
+}
+.hroll-sticky,
+.bigline-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.hroll-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  padding-right: 12vw;
+  will-change: transform;
+}
+.hroll-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(72vw, 640px);
+  padding: 0 clamp(24px, 4vw, 56px) 22vh;
+  border-left: 1px solid var(--line);
+}
+.hroll-intro {
+  width: min(86vw, 760px);
+  padding-left: clamp(18px, 8vw, 140px);
+  border-left: 0;
+}
+.hroll-intro .section-title {
+  font-size: clamp(64px, 10vw, 150px);
+}
+.hroll-num {
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
-  line-height: 0.72;
-  text-align: center;
+  font-size: clamp(72px, 9vw, 132px);
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--red);
+}
+.hroll-title {
+  margin: 14px 0 0;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 0.95;
   text-transform: uppercase;
 }
-.bt-1 {
-  font-size: 34vw;
+.hroll-panel .lead {
+  max-width: 34ch;
+  margin-top: 16px;
 }
-.bt-row {
+.hroll-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  height: 2px;
+  background: var(--ink);
+  opacity: 0.12;
+}
+.hroll-can {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.bigline-sticky {
   display: flex;
-  justify-content: center;
-  gap: 3vw;
-  font-size: 10.5vw;
+  align-items: center;
+}
+.bigline-h {
+  display: flex;
+  gap: 0.18em;
+  margin: 0;
+  padding: 0 6vw;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(180px, 34vw, 520px);
+  line-height: 0.8;
+  text-transform: uppercase;
+  will-change: transform;
+}
+.bl-ink {
   color: var(--coal);
 }
-.bt-3 {
-  font-size: 33vw;
+/* the pinned screen starts under the navbar: the badge moves to the bottom corner */
+.bigline .bigtext-badge {
+  top: auto;
+  bottom: 7%;
 }
 .bigtext-badge {
   position: absolute;
