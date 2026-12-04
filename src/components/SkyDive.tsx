@@ -81,6 +81,7 @@ function cloud(tex: THREE.Texture[], tint: THREE.Color, under: THREE.Color) {
         map: tex[(Math.random() * tex.length) | 0],
         transparent: true,
         depthWrite: false,
+        toneMapped: false, // keep the whites white; the scene's film curve greys them
         opacity,
         rotation: Math.random() * Math.PI * 2,
         color: under.clone().lerp(tint, 1 - low),
@@ -171,7 +172,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     const tex = [1, 2, 3, 4].map(puffTexture)
     // daylight: bright tops, blue-grey bellies; at night the same clouds, moonlit
     const tint = new THREE.Color(dark ? '#8d99a8' : '#ffffff')
-    const under = new THREE.Color(dark ? '#3a4656' : '#dce6ef')
+    const under = new THREE.Color(dark ? '#3a4656' : '#c9d7e4')
     const clouds = new THREE.Group()
     const c1 = cloud(tex, tint, under)
     const c2 = cloud(tex, tint, under)
