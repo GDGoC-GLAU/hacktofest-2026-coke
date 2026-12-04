@@ -67,7 +67,7 @@ export const THEMES = {
   cherry: {
     base: ['#5c0d2d', '#320517'],
     brush: ['#7e1a41', '#1d020c'],
-    band: '#ff5c7c',
+    band: '#e8336a',
     wordA: '#ff5c7c',
     wordB: '#fbeff2',
     ink: '#fbeff2',
