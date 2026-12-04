@@ -8,10 +8,11 @@ import type { ThemeName } from '../three/label'
 import Can from './Can'
 import { usePrefersReducedMotion } from './hooks'
 
-const SHELF: { theme: ThemeName; color: string }[] = [
-  { theme: 'gold', color: '#141518' },
-  { theme: 'diet', color: '#b8001f' },
-  { theme: 'classic', color: '#2a2d31' },
+// richest room for 1st, cooling off down the podium
+const SHELF: { theme: ThemeName; color: string; glow: string }[] = [
+  { theme: 'gold', color: '#b8001f', glow: 'rgba(255, 210, 110, 0.4)' },
+  { theme: 'diet', color: '#2a2d31', glow: 'rgba(255, 255, 255, 0.24)' },
+  { theme: 'zero', color: '#4a4f56', glow: 'rgba(255, 255, 255, 0.14)' },
 ]
 const SPINS = 6
 
