@@ -10,14 +10,14 @@ import RegisterButton from '../components/RegisterButton'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import SkyDive from '../components/SkyDive'
-import { MARQUEE, SPONSORS, STATS } from '../data/event'
+import { DETAILS, EVENT, MARQUEE, SPONSORS, STATS, TEAM, TRACKS } from '../data/event'
 import { ScrollTrigger } from '../three/gsap'
 
 const STEPS = [
-  { title: 'Register', detail: 'Get a team of 2 to 4 together and sign up once sign-ups open. Solo? We will help you find a crew.' },
-  { title: 'Arrive', detail: 'Check in at GLA on the morning of 15 February. Grab your kit, find your table, crack a cold one.' },
-  { title: 'Build for 36 hours', detail: 'Any idea, any stack. Mentors on the floor through the night, food on the hour, naps optional.' },
-  { title: 'Pitch', detail: 'Demo to the judges on the evening of 16 February and take home the prizes.' },
+  { title: 'Register', detail: 'Sign up on Devfolio once registration opens. Go solo or bring a team of up to 4. Only 600 seats.' },
+  { title: 'Arrive', detail: 'Check in at GLA University on 14 October with your Devfolio confirmation. Grab your pass, find your table.' },
+  { title: 'Build for 48 hours', detail: 'Pick one of five tracks, any stack. Mentors through the night, meals covered, sleep on campus.' },
+  { title: 'Pitch', detail: 'Demo to the judges on the morning of 16 October and take home a share of ₹80,000+.' },
 ]
 
 export default function Home() {
@@ -47,7 +47,45 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <SectionHeading kicker="The fine print" title="What you need to know" sub={EVENT.motto} />
+        <div className="special-grid details-grid">
+          {DETAILS.map((d, i) => (
+            <Reveal key={d.title} delay={(i % 3) * 80} className="special">
+              <h3>{d.title}</h3>
+              <p className="muted">{d.detail}</p>
+            </Reveal>
+          ))}
+        </div>
+        <p className="center">
+          <a className="btn btn-ghost" href={EVENT.brochure} target="_blank" rel="noreferrer">
+            Download the brochure
+          </a>
+        </p>
+      </section>
+
       <AltSteps steps={STEPS} />
+
+      <section className="section">
+        <SectionHeading kicker="Pick a flavour" title="Five tracks" sub="Choose your sector. Build beyond limits." />
+        <div className="tracks">
+          {TRACKS.map((t, i) => (
+            <Reveal key={t.name} delay={i * 70} className="track">
+              <span className="track-num">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{t.name}</h3>
+                <p className="track-line red-text">{t.line}</p>
+                <p className="muted">{t.detail}</p>
+                <ul className="track-ideas">
+                  {t.ideas.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       <section className="bigtext" aria-label="Code that keeps you awake">
         <h2 className="bigtext-h">
@@ -84,14 +122,36 @@ export default function Home() {
 
       <Fridge />
 
-      <SkyDive sentence="Crack it open on 15 Feb" />
+      <SkyDive sentence="Crack it open on 14 Oct" />
 
       <section className="section">
-        <SectionHeading kicker="Partners" title="Sponsors" sub="Want your logo on HACKTOPUS? Reach out." />
+        <SectionHeading kicker="Partners" title="Sponsors" sub="Want your brand in front of 600+ builders? Reach out." />
         <div className="sponsors">
           {SPONSORS.map((s, i) => (
-            <Reveal key={i} delay={i * 60} className="sponsor">
-              {s}
+            <Reveal key={s.name} delay={i * 60} className="sponsor">
+              <a href={s.href} target="_blank" rel="noreferrer">
+                {s.name}
+                <small>{s.tier}</small>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <p className="center">
+          <a className="btn btn-ghost" href={`mailto:${EVENT.sponsorEmail}`}>
+            Sponsor us
+          </a>
+        </p>
+      </section>
+
+      <section className="section">
+        <SectionHeading kicker="The crew" title="Who's pouring" sub={`Organised by ${EVENT.organizer}.`} />
+        <div className="team-grid">
+          {TEAM.map((m, i) => (
+            <Reveal key={m.name} delay={i * 50} className="team-card">
+              <a href={m.href} target="_blank" rel="noreferrer">
+                <b>{m.name}</b>
+                <span>{m.role}</span>
+              </a>
             </Reveal>
           ))}
         </div>

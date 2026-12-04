@@ -949,6 +949,119 @@ h3 {
   border-color: var(--red);
   color: var(--ink);
 }
+.sponsor a {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-align: center;
+}
+.sponsor small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.sponsors + .center {
+  margin-top: 28px;
+}
+
+/* tracks */
+.tracks {
+  display: grid;
+  gap: 12px;
+}
+.track {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  padding: 26px;
+  border-radius: var(--r);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.track:hover {
+  border-color: var(--red);
+}
+.track-num {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 0.9;
+  color: var(--red);
+}
+.track h3 {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 40px);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.track-line {
+  margin: 6px 0 8px;
+  font-weight: 700;
+}
+.track .muted {
+  max-width: 720px;
+}
+.track-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.track-ideas li {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #eef0f2;
+  font-size: 13px;
+  font-weight: 600;
+}
+.details-grid + .center {
+  margin-top: 28px;
+}
+
+/* team */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.team-card a {
+  display: grid;
+  gap: 4px;
+  padding: 20px;
+  border-radius: var(--r);
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.team-card a:hover {
+  border-color: var(--red);
+}
+.team-card b {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.team-card span {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .track {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px;
+  }
+}
 
 /* final CTA */
 .final-cta {
@@ -1624,7 +1737,7 @@ h3 {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 40px;
   max-width: 1240px;
   margin: 0 auto;
