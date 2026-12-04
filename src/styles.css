@@ -600,6 +600,13 @@ h3 {
   .hero3d-side {
     grid-template-columns: 1fr;
     gap: 30px;
+    /* one column on phones: centre it, to match the first screen above */
+    justify-items: center;
+    text-align: center;
+  }
+  .hero3d-copy .lead {
+    margin-left: auto;
+    margin-right: auto;
   }
   .hero3d-mobile-can {
     display: grid;
@@ -676,6 +683,7 @@ h3 {
 }
 .hero-hint {
   margin: 22px 0 0;
+  text-wrap: balance;
   font-size: 13px;
   color: var(--muted);
 }
