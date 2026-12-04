@@ -59,7 +59,7 @@ export default function Home() {
 
       <AltSteps steps={STEPS} />
 
-      <section className="section tracks-head">
+      <section className="section tracks-head" id="tracks">
         <SectionHeading title="Five tracks" sub="One can per track. Pick your flavour." />
       </section>
       <AltSteps steps={TRACKS.map((t) => ({ title: t.name, detail: t.detail }))} numbered label="Tracks" />
