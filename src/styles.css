@@ -1038,6 +1038,45 @@ h3 {
   }
 }
 
+/* big type */
+.bigtext {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--red);
+  color: var(--white);
+}
+.bigtext-h {
+  display: grid;
+  gap: 3vw;
+  padding: 60px 0;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.72;
+  text-align: center;
+  text-transform: uppercase;
+}
+.bt-1 {
+  font-size: 34vw;
+}
+.bt-row {
+  display: flex;
+  justify-content: center;
+  gap: 3vw;
+  font-size: 10.5vw;
+  color: var(--ink);
+}
+.bt-3 {
+  font-size: 33vw;
+}
+.bigtext-badge {
+  position: absolute;
+  right: 3vw;
+  top: 4%;
+  width: clamp(110px, 14vw, 190px);
+}
+
 }
 
 /* ---------- inner pages ---------- */
