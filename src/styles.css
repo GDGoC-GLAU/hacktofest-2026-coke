@@ -1674,6 +1674,7 @@ section[id] {
 }
 .prize-amt {
   margin-top: 10px;
+  font-family: var(--display);
 }
 .prize-big-1st li::marker {
   color: var(--white);
