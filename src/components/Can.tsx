@@ -13,6 +13,8 @@ interface Drop {
 interface Props {
   width?: number
   showGauge?: boolean
+  /** called every frame with the pressure, 0..1 */
+  onPressure?: (p: number) => void
 }
 
 const TAU = Math.PI * 2
@@ -51,12 +53,16 @@ function metal(ctx: Ctx, x0: number, x1: number, dark = 0) {
  * - shake it (fast back-and-forth drags) to build pressure
  * - tap to crack it open: the spray scales with the pressure
  */
-export default function Can({ width = 200, showGauge = false }: Props) {
+export default function Can({ width = 200, showGauge = false, onPressure }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const gaugeRef = useRef<HTMLSpanElement>(null)
   const [pssst, setPssst] = useState(0)
   const reduced = usePrefersReducedMotion()
+  const pressureCb = useRef(onPressure)
+  useEffect(() => {
+    pressureCb.current = onPressure
+  })
   const height = Math.round(width * 2.05)
 
   useEffect(() => {
@@ -393,6 +399,7 @@ export default function Can({ width = 200, showGauge = false }: Props) {
         ? `rotate(${(Math.random() - 0.5) * j}deg) translate(${(Math.random() - 0.5) * j}px, ${(Math.random() - 0.5) * j}px)`
         : ''
       if (gaugeRef.current) gaugeRef.current.style.width = `${pressure * 100}%`
+      pressureCb.current?.(pressure)
       draw()
       raf = requestAnimationFrame(frame)
     }
