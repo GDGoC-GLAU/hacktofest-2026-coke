@@ -108,23 +108,6 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
     g.fillRect(0, h * 0.058, w + 1, Math.max(1, h * 0.003))
     g.fillRect(0, h * 0.939, w + 1, Math.max(1, h * 0.003))
 
-    // a trail of rising bubbles down the left edge: dense at the bottom, sparse at the top
-    let seed = 7
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
-    g.strokeStyle = theme.band
-    g.fillStyle = theme.band
-    for (let k = 0; k < 46; k++) {
-      const t = Math.pow(rnd(), 0.55) // more near 1 = bottom
-      const y = h * (0.09 + t * 0.83)
-      const x = w * (0.04 + rnd() * 0.12)
-      const r = h * (0.004 + (1 - t) * 0.02 * rnd() + 0.004 * rnd())
-      g.lineWidth = Math.max(1, r * 0.28)
-      g.beginPath()
-      g.arc(x, y, r, 0, Math.PI * 2)
-      if (rnd() > 0.55) g.fill()
-      else g.stroke()
-    }
-
     // vertical wordmark, reading bottom to top: HACK in red, TOPUS in black
     g.save()
     g.translate(w * 0.27, h * 0.5)
