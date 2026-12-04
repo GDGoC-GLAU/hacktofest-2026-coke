@@ -9,29 +9,16 @@ import Can from './Can'
 import { usePrefersReducedMotion } from './hooks'
 
 const SHELF: { theme: ThemeName; color: string }[] = [
-  { theme: 'gold', color: '#b8001f' },
-  { theme: 'diet', color: '#4f555d' },
-  { theme: 'zero', color: '#141518' },
+  { theme: 'gold', color: '#141518' },
+  { theme: 'diet', color: '#b8001f' },
+  { theme: 'classic', color: '#2a2d31' },
 ]
 const SPINS = 6
 
-/** Rings with a soft ripple in their outline, drawn as one SVG path each. */
-function wavyRing(r: number, waves: number, amp: number) {
-  const pts: string[] = []
-  for (let i = 0; i <= 360; i += 2) {
-    const a = (i * Math.PI) / 180
-    const rr = r + Math.sin(a * waves) * amp
-    pts.push(`${(100 + Math.cos(a) * rr).toFixed(2)},${(100 + Math.sin(a) * rr).toFixed(2)}`)
-  }
-  return `M${pts.join('L')}Z`
-}
-const OUTER = wavyRing(92, 12, 3.5)
-const INNER = wavyRing(66, 9, 3)
-
 /**
- * The prize shelf: one big can in the middle. Arrows (or drag) change the
- * prize; the can whips round several turns, swaps its label mid-spin, and
- * the room changes colour with it.
+ * The prize shelf: the prize on the left, its can under a spotlight on the
+ * right. Picking another place whips the can round several turns, swaps its
+ * label mid-spin and changes the room colour with it.
  */
 export default function Fridge() {
   const bgRef = useRef<HTMLElement>(null)
@@ -87,7 +74,7 @@ export default function Fridge() {
           .timeline({ onComplete: () => (busy.current = false) })
           .to(spinner.rotation, { y: `${dir > 0 ? '-' : '+'}=${Math.PI * 2 * SPINS}`, ease: 'power2.inOut', duration: 1 }, 0)
           .to(section, { backgroundColor: SHELF[next].color, ease: 'power2.inOut', duration: 1 }, 0)
-          .to(textRef.current, { y: -10, opacity: 0, duration: 0.2 }, 0)
+          .to(textRef.current, { y: -14, opacity: 0, duration: 0.2 }, 0)
           .call(
             () => {
               setIdx(next)
@@ -119,29 +106,41 @@ export default function Fridge() {
     }
   }, [reduced])
 
-  const go = (dir: number) => {
-    if (busy.current) return
-    const next = (idx + dir + SHELF.length) % SHELF.length
-    if (api.current) api.current.spin(dir, next)
+  const goTo = (next: number) => {
+    if (busy.current || next === idx) return
+    if (api.current) api.current.spin(next > idx ? 1 : -1, next)
     else setIdx(next)
   }
   const prize = PRIZES[idx]
 
   return (
-    <section className="fridge" ref={bgRef} style={{ backgroundColor: SHELF[0].color }} aria-roledescription="carousel">
-      <svg className="fridge-rings" viewBox="0 0 200 200" aria-hidden="true">
-        <path className="ring-outer" d={OUTER} />
-        <path className="ring-inner" d={INNER} />
-      </svg>
-      <div className="fridge-head">
+    <section className="fridge" ref={bgRef} style={{ backgroundColor: SHELF[0].color }} aria-roledescription="carousel" aria-label="Prizes">
+      <div className="fridge-info">
         <h2 className="section-title">What's in the fridge</h2>
+        <div className="fridge-tabs" role="tablist" aria-label="Prize">
+          {PRIZES.map((p, i) => (
+            <button key={p.place} role="tab" aria-selected={i === idx} className={i === idx ? 'on' : ''} onClick={() => goTo(i)}>
+              <b>{p.place}</b>
+              <span>{p.amount}</span>
+            </button>
+          ))}
+        </div>
+        <div className="fridge-text" ref={textRef} aria-live="polite">
+          <p className="fridge-amt">{prize.amount}</p>
+          <p className="fridge-rank">
+            {prize.rank} <span>· {prize.place} place</span>
+          </p>
+          <ul className="fridge-perks">
+            {prize.perks.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <Link to="/prizes" className="btn btn-light">
+          See all prizes
+        </Link>
       </div>
-      <div className="fridge-row">
-        <button className="fridge-arrow" onClick={() => go(-1)} aria-label="Previous prize">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M15 5l-7 7 7 7" />
-          </svg>
-        </button>
+      <div className="fridge-shelf">
         {hasWebGL ? (
           <canvas className="fridge-can" data-cursor="SPIN" ref={canvasRef} aria-label="Prize can. Drag to turn it." role="img" />
         ) : (
@@ -149,22 +148,7 @@ export default function Fridge() {
             <Can width={190} />
           </div>
         )}
-        <button className="fridge-arrow" onClick={() => go(1)} aria-label="Next prize">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
       </div>
-      <div className="fridge-text" ref={textRef} aria-live="polite">
-        <p className="fridge-rank">{prize.rank}</p>
-        <p className="fridge-amt">
-          {prize.place} place · {prize.amount}
-        </p>
-        <p className="fridge-perks">{prize.perks.join(' · ')}</p>
-      </div>
-      <Link to="/prizes" className="btn btn-light">
-        See all prizes
-      </Link>
     </section>
   )
 }
