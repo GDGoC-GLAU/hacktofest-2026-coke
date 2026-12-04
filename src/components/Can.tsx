@@ -54,7 +54,7 @@ function metal(ctx: Ctx, x0: number, x1: number, dark = 0) {
  * - shake it (fast back-and-forth drags) to build pressure
  * - tap to crack it open: the spray scales with the pressure
  */
-export default function Can({ width = 200, showGauge = false, onPressure, onCrack }: Props) {
+export default function Can({ width = 200, onPressure, onCrack }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const gaugeRef = useRef<HTMLSpanElement>(null)
