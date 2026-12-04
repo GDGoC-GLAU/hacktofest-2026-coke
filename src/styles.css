@@ -350,6 +350,12 @@ h3 {
 .theme-toggle:hover {
   border-color: var(--ink);
 }
+.tt-icon {
+  animation: tt-turn 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes tt-turn {
+  from { transform: rotate(-90deg) scale(0.5); opacity: 0; }
+}
 .burger {
   display: none;
   justify-self: end;
