@@ -47,17 +47,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <SectionHeading kicker="How it works" title="From idea to pour" sub="Build anything. No fixed themes, no restrictions on stack." />
-        <ol className="steps">
-          {STEPS.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={i * 100} className="step">
-              <span className="step-n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{step.title}</h3>
-              <p className="muted">{step.detail}</p>
-            </Reveal>
-          ))}
-        </ol>
+      <AltSteps steps={STEPS} />
+
+      <section className="bigtext" aria-label="Code that keeps you awake">
+        <h2 className="bigtext-h">
+          <span className="bt-1">Code</span>
+          <span className="bt-row">
+            <span>that</span>
+            <span>keeps</span>
+            <span>you</span>
+          </span>
+          <span className="bt-3">Awake</span>
+        </h2>
+        <CircleText className="bigtext-badge" />
       </section>
 
       <section className="section shake">
