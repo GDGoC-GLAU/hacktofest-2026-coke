@@ -44,7 +44,7 @@ export const THEMES = {
   },
   classic: {
     base: ['#f40009', '#c4000a'],
-    brush: ['#e8334f', '#6a000f'],
+    brush: ['#ff3b3f', '#a00008'],
     band: '#f6f1ea',
     wordA: '#f6f1ea',
     wordB: '#1a0a0d',
