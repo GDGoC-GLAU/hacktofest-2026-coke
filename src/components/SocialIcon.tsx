@@ -25,17 +25,12 @@ export default function SocialIcon({ id }: { id: SocialId }) {
           <path d="M4 4l16 16M20 4L4 20" />
         </svg>
       )
-    case 'youtube':
+    case 'discord':
       return (
         <svg {...common} aria-hidden="true">
-          <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
-          <path d="M10.5 9.5v5l4-2.5z" fill="currentColor" />
-        </svg>
-      )
-    case 'facebook':
-      return (
-        <svg {...common} aria-hidden="true">
-          <path d="M14.5 21v-8h2.6l.4-3h-3V8.2c0-.9.3-1.5 1.6-1.5h1.6V4.1A21 21 0 0 0 15.4 4c-2.3 0-3.9 1.4-3.9 4v2H9v3h2.5v8" />
+          <path d="M8.5 7.5a13 13 0 0 1 7 0M7 16.5c3.2 1.5 6.8 1.5 10 0M8.6 5.6 7.9 4.5A15 15 0 0 0 4 6c-2 3.2-2.4 6.6-2 10a15 15 0 0 0 4.6 2.4l1-1.6M15.4 5.6l.7-1.1A15 15 0 0 1 20 6c2 3.2 2.4 6.6 2 10a15 15 0 0 1-4.6 2.4l-1-1.6" />
+          <circle cx="9" cy="12.5" r="1.3" />
+          <circle cx="15" cy="12.5" r="1.3" />
         </svg>
       )
   }

@@ -64,18 +64,18 @@ export default function Register() {
   if (!EVENT.registrationOpen) {
     return (
       <>
-        <PageHero kicker="Register" title="Sign-ups are closed" sub="Registrations haven't opened yet. Follow GLA for the announcement." />
+        <PageHero kicker="Register" title="Sign-ups are closed" sub="Registration opens soon on Devfolio. Only 600 seats, first come first served." />
         <section className="section narrow">
           <Reveal variant="zoom" className="form-card closed-card">
             <p className="closed-label">Hacking begins in</p>
             <Countdown to={EVENT.startsAt} />
             <p className="muted">
-              Sign-ups will open here before {EVENT.dateLabel}. Questions? Write to{' '}
+              Registration happens on Devfolio and opens before {EVENT.dateLabel}. Questions? Write to{' '}
               <a href={`mailto:${EVENT.contactEmail}`}>{EVENT.contactEmail}</a>.
             </p>
             <div className="socials socials-center">
               {EVENT.socials.map((s) => (
-                <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={`GLA University on ${s.label}`} className="social">
+                <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={`GDG on Campus GLA on ${s.label}`} className="social">
                   <SocialIcon id={s.id} />
                 </a>
               ))}
@@ -88,7 +88,7 @@ export default function Register() {
 
   return (
     <>
-      <PageHero kicker="Register" title="Answer the Call" sub="Teams of 2–4. Free entry. Food, Wi-Fi and glory included." />
+      <PageHero kicker="Register" title="Answer the Call" sub="Solo or teams of up to 4. Free entry. Food, stay and glory included." />
       <section className="section narrow">
         <Reveal variant="zoom" className="form-card">
           {sent ? (

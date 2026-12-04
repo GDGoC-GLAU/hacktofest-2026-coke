@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { EVENT } from '../data/event'
+import { CONTACTS, EVENT } from '../data/event'
 import Marquee from './Marquee'
 import SocialIcon from './SocialIcon'
 
@@ -19,7 +19,9 @@ export default function Footer() {
           <p className="muted">
             Organised by <strong>{EVENT.organizer}</strong>.
             <br />
-            {EVENT.venue} · {EVENT.dateLabel}
+            {EVENT.address}
+            <br />
+            {EVENT.dateLabel}
           </p>
         </div>
         <div>
@@ -29,15 +31,23 @@ export default function Footer() {
           <Link to="/faq">FAQ</Link>
         </div>
         <div>
-          <p className="footer-h">Follow GLA University</p>
+          <p className="footer-h">Follow GDG GLA</p>
           <div className="socials">
             {EVENT.socials.map((s) => (
-              <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={`GLA University on ${s.label}`} title={s.label} className="social">
+              <a key={s.id} href={s.href} target="_blank" rel="noreferrer" aria-label={`GDG on Campus GLA on ${s.label}`} title={s.label} className="social">
                 <SocialIcon id={s.id} />
               </a>
             ))}
           </div>
           <a href={`mailto:${EVENT.contactEmail}`}>{EVENT.contactEmail}</a>
+        </div>
+        <div>
+          <p className="footer-h">Write to us</p>
+          {CONTACTS.slice(1).map((c) => (
+            <a key={c.email} href={`mailto:${c.email}`}>
+              {c.label}
+            </a>
+          ))}
         </div>
       </div>
       <p className="footer-fine">
