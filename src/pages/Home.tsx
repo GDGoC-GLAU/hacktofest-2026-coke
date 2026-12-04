@@ -1,19 +1,23 @@
-import { Link } from 'react-router'
+import { useEffect } from 'react'
+import AltSteps from '../components/AltSteps'
 import Can from '../components/Can'
-import Countdown from '../components/Countdown'
+import CircleText from '../components/CircleText'
 import CountUp from '../components/CountUp'
+import Fridge from '../components/Fridge'
+import Hero from '../components/Hero'
 import Marquee from '../components/Marquee'
 import RegisterButton from '../components/RegisterButton'
 import Reveal from '../components/Reveal'
-import ScrambleText from '../components/ScrambleText'
 import SectionHeading from '../components/SectionHeading'
-import { EVENT, MARQUEE, PRIZES, SPONSORS, STATS } from '../data/event'
+import SkyDive from '../components/SkyDive'
+import { MARQUEE, SPONSORS, STATS } from '../data/event'
+import { ScrollTrigger } from '../three/gsap'
 
 const STEPS = [
-  { title: 'Register', detail: 'Sign up your team of 2–4 once sign-ups open.' },
-  { title: 'Arrive', detail: 'Check in at GLA on the morning of 15 Feb.' },
-  { title: 'Build', detail: 'Hack on any idea you like, with mentors on hand.' },
-  { title: 'Pitch', detail: 'Demo to the judges and take home the prizes.' },
+  { title: 'Register', detail: 'Get a team of 2 to 4 together and sign up once sign-ups open. Solo? We will help you find a crew.' },
+  { title: 'Arrive', detail: 'Check in at GLA on the morning of 15 February. Grab your kit, find your table, crack a cold one.' },
+  { title: 'Build for 36 hours', detail: 'Any idea, any stack. Mentors on the floor through the night, food on the hour, naps optional.' },
+  { title: 'Pitch', detail: 'Demo to the judges on the evening of 16 February and take home the prizes.' },
 ]
 
 export default function Home() {
