@@ -1653,6 +1653,7 @@ section[id] {
 }
 .prize-big-2nd {
   background: #2a2d31;
+  color: var(--white);
 }
 .prize-big-1st li::marker {
   color: var(--white);
