@@ -1670,6 +1670,7 @@ section[id] {
   font-weight: 900;
   font-size: 32px;
   line-height: 1;
+  text-transform: uppercase;
 }
 .prize-big-1st li::marker {
   color: var(--white);
