@@ -11,7 +11,7 @@ export interface Step {
   detail: string
 }
 
-const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold', 'cherry']
+const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'white', 'cherry']
 const LIGHT = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf', '#f6e1e8']
 // the same five tints, as deep tones
 const DARK = ['#16191c', '#2a1218', '#1b1e22', '#221d14', '#26141b']
