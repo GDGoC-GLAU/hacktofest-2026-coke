@@ -113,9 +113,9 @@ export const SCHEDULE: { day: string; subtitle: string; items: ScheduleItem[] }[
 ]
 
 export const PRIZES = [
-  { rank: 'Grand Champion', place: '1st', amount: '₹25,000', perks: ['Cash prize', 'Platinum pass', 'Exclusive sponsor goodies'] },
-  { rank: 'Runner-Up', place: '2nd', amount: '₹15,000', perks: ['Cash prize', 'Developer kits', 'Goodies'] },
-  { rank: '2nd Runner-Up', place: '3rd', amount: '₹10,000', perks: ['Cash prize', 'Technical gear', 'Swag'] },
+  { rank: 'Grand Champion', place: '1st', amount: '₹1,00,000', perks: ['Cash prize', 'Platinum pass', 'Exclusive sponsor goodies'] },
+  { rank: 'Runner-Up', place: '2nd', amount: '₹60,000', perks: ['Cash prize', 'Developer kits', 'Goodies'] },
+  { rank: '2nd Runner-Up', place: '3rd', amount: '₹40,000', perks: ['Cash prize', 'Technical gear', 'Swag'] },
 ]
 
 export const SPECIAL_PRIZES = [
