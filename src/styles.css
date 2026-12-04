@@ -566,6 +566,7 @@ h3 {
   min-height: 100svh;
   display: grid;
   align-content: center;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
   padding: 110px 20px 40px;
@@ -600,13 +601,6 @@ h3 {
   .hero3d-side {
     grid-template-columns: 1fr;
     gap: 30px;
-    /* one column on phones: centre it, to match the first screen above */
-    justify-items: center;
-    text-align: center;
-  }
-  .hero3d-copy .lead {
-    margin-left: auto;
-    margin-right: auto;
   }
   .hero3d-mobile-can {
     display: grid;
@@ -639,6 +633,12 @@ h3 {
   letter-spacing: -0.01em;
   color: var(--ink);
   white-space: nowrap;
+}
+/* phones: the word (about 4.5em wide) fills the width inside the 20px side padding, never past it */
+@media (max-width: 447px) {
+  .hero-title {
+    font-size: calc((100vw - 44px) / 4.5);
+  }
 }
 /* letters arrive huge and slam down into place, one after another */
 .hl {
@@ -683,7 +683,6 @@ h3 {
 }
 .hero-hint {
   margin: 22px 0 0;
-  text-wrap: balance;
   font-size: 13px;
   color: var(--muted);
 }
