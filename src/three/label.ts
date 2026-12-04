@@ -72,8 +72,8 @@ export const THEMES = {
     wordB: '#f25d8b',
     ink: '#ffffff',
     accent: '#f25d8b',
-    soft: '#e7b3c0',
-    panel: '#f7dfe6',
+    soft: '#e9b6c6',
+    panel: '#f7dde6',
   },
 } satisfies Record<string, LabelTheme>
 
