@@ -64,7 +64,7 @@ export default function Register() {
   if (!EVENT.registrationOpen) {
     return (
       <>
-        <PageHero title="Sign-ups are closed" sub="Registration opens soon on Devfolio. Only 600 seats, first come first served." />
+        <PageHero title="Sign-ups open soon" sub="Registration opens soon on Devfolio. Only 600 seats, first come first served." />
         <section className="section narrow">
           <Reveal variant="zoom" className="form-card closed-card">
             <p className="closed-label">Hacking begins in</p>
