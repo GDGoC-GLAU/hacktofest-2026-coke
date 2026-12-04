@@ -40,6 +40,7 @@ export const THEMES = {
     accent: '#f40009',
     soft: '#9a9a9a',
     panel: '#d0d0d0',
+    finish: { roughness: 0.5, clearcoat: 0.35 },
   },
   classic: {
     base: ['#c40021', '#8a0014'],
