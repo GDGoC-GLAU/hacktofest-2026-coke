@@ -117,7 +117,7 @@ export default function Hero() {
       <div className="hero3d-intro">
         <p className="hero-meta">
           <span className="tag">{EVENT.dateLabel}</span>
-          <span>36 hours</span>
+          <span>{EVENT.hours} hours</span>
           <span>{EVENT.venue}</span>
         </p>
         <h1 className="hero-title" aria-label={EVENT.name}>
@@ -146,17 +146,17 @@ export default function Hero() {
         <div className="hero3d-copy">
           <p className="kicker">The formula</p>
           <h2 className="section-title hero3d-heading">
-            <SplitText text="36 hours." /> <SplitText text="Ice cold." start={9} />
+            <SplitText text="48 hours." /> <SplitText text="Ice cold." start={9} />
             <br />
             <SplitText className="red-text" text="Totally carbonated." start={17} />
           </h2>
           <p className="lead">
-            From the morning of 15 February to the evening of the 16th, GLA University turns into a fridge full of ideas. Grab a
-            team, crack open a problem and ship something crisp before the fizz runs out.
+            From noon on 14 October to noon on the 16th, 600+ developers, designers and AI builders take over GLA University.
+            Grab a team of up to four, pick a track and ship something crisp before the fizz runs out.
           </p>
           <p className="muted">
-            No themes, no limits on stack. Mentors on the floor through the night, workshops, midnight snacks and enough caffeine to
-            keep every build sharp. First hackathon or fiftieth, you'll leave buzzing.
+            Five tracks, any stack. Mentors on the floor through the night, workshops, meals, a place to sleep and enough caffeine
+            to keep every build sharp. First hackathon or fiftieth, you'll leave buzzing.
           </p>
         </div>
         <div className="hero3d-mobile-can">

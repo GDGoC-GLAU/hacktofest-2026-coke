@@ -32,7 +32,7 @@ export default function Prizes() {
             </Reveal>
           ))}
         </div>
-        <p className="fine center">* Subject to sponsor confirmation. Every participant gets a certificate and swag.</p>
+        <p className="fine center">₹80,000+ in total. Everyone who completes the 48 hours gets an official GDG certificate.</p>
       </section>
     </>
   )

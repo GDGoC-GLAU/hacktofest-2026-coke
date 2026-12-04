@@ -142,8 +142,8 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
     text('STACK', left, h * 0.54, h * 0.085, theme.accent)
     g.fillStyle = theme.ink
     g.fillRect(left, h * 0.575, w * 0.09, 2)
-    text('15–16 · 02 · 2027', left, h * 0.62, h * 0.032, theme.soft, 700, 'Inter')
-    text('36 HOURS', left, h * 0.665, h * 0.032, theme.soft, 800, 'Inter')
+    text('14–16 · 10 · 2026', left, h * 0.62, h * 0.032, theme.soft, 700, 'Inter')
+    text('48 HOURS', left, h * 0.665, h * 0.032, theme.soft, 800, 'Inter')
 
     // back panel: a "nutrition" box and the organisers
     const bx = w * 0.66
@@ -159,7 +159,7 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
       ['Ideas', '100%'],
       ['Caffeine', 'yes'],
       ['Sleep', '0 h'],
-      ['Hours', '36'],
+      ['Hours', '48'],
       ['Bugs', 'some'],
     ].forEach(([k, v], i) => {
       const y = h * 0.305 + i * h * 0.045
