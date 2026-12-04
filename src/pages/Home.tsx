@@ -105,7 +105,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="section">
+      <section className="section" id="team">
         <SectionHeading title="Who's pouring" sub={`Organised by ${EVENT.organizer}.`} />
         <TeamSlider members={TEAM} />
       </section>
