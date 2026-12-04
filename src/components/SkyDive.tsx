@@ -8,18 +8,62 @@ import { useTheme } from './theme'
 const ANGLE = (75 * Math.PI) / 180
 const xy = (d: number) => ({ x: d * Math.cos(ANGLE), y: -d * Math.sin(ANGLE) })
 
-/** A soft white puff, used for every cloud sprite. */
-function puffTexture() {
+// small value-noise, enough to give the puffs a billowy, uneven edge
+function noise2(seed: number) {
+  const N = 64
+  const v = Array.from({ length: N * N }, (_, k) => {
+    const x = Math.sin(k * 127.1 + seed * 311.7) * 43758.5453
+    return x - Math.floor(x)
+  })
+  const at = (x: number, y: number) => v[(((y % N) + N) % N) * N + (((x % N) + N) % N)]
+  return (x: number, y: number) => {
+    const xi = Math.floor(x)
+    const yi = Math.floor(y)
+    const fx = x - xi
+    const fy = y - yi
+    const sx = fx * fx * (3 - 2 * fx)
+    const sy = fy * fy * (3 - 2 * fy)
+    const a = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * sx
+    const b = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * sx
+    return a + (b - a) * sy
+  }
+}
+
+/**
+ * One cloud puff: a round body with a lumpy, noisy edge, lit from above
+ * (bright crown, soft grey underside). Each seed gives a different lump.
+ */
+function puffTexture(seed: number) {
+  const S = 128
   const c = document.createElement('canvas')
-  c.width = c.height = 128
+  c.width = c.height = S
   const g = c.getContext('2d')!
-  const grad = g.createRadialGradient(64, 64, 4, 64, 64, 62)
-  grad.addColorStop(0, 'rgba(255,255,255,1)')
-  grad.addColorStop(0.55, 'rgba(255,255,255,0.95)')
-  grad.addColorStop(0.8, 'rgba(255,255,255,0.4)')
-  grad.addColorStop(1, 'rgba(255,255,255,0)')
-  g.fillStyle = grad
-  g.fillRect(0, 0, 128, 128)
+  const img = g.createImageData(S, S)
+  const n = noise2(seed)
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const u = (x / S) * 2 - 1
+      const w = (y / S) * 2 - 1
+      const r = Math.hypot(u, w)
+      let f = 0
+      let amp = 0.5
+      let fr = 3
+      for (let o = 0; o < 4; o++) {
+        f += n(u * fr + 9, w * fr + 9) * amp
+        amp *= 0.5
+        fr *= 2
+      }
+      // fade to nothing at the rim, with the noise biting into the edge
+      const edge = 1 - r + (f - 0.45) * 0.55
+      const a = Math.max(0, Math.min(1, edge * 2.6))
+      // shading: top lit, underside a cool grey, darker in the noise's hollows
+      const shade = 1 - 0.22 * Math.max(0, Math.min(1, (w + 0.2) / 1.1)) - (0.5 - f) * 0.12
+      const k = (y * S + x) * 4
+      img.data[k] = img.data[k + 1] = img.data[k + 2] = Math.round(255 * Math.max(0, Math.min(1, shade)))
+      img.data[k + 3] = Math.round(255 * a * a * (3 - 2 * a))
+    }
+  }
+  g.putImageData(img, 0, 0)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   return t
@@ -102,7 +146,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     holder.add(glow)
     holder.position.set(xy(-4).x, xy(-4).y, 0)
 
-    const tex = puffTexture()
+    const tex = puffTexture(1)
     const clouds = new THREE.Group()
     const c1 = cloud(tex)
     const c2 = cloud(tex)
