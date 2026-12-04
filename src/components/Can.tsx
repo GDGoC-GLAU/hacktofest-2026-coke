@@ -15,6 +15,8 @@ interface Props {
   showGauge?: boolean
   /** called every frame with the pressure, 0..1 */
   onPressure?: (p: number) => void
+  /** called when the can is cracked, with the mouth's screen position and the pressure released */
+  onCrack?: (info: { x: number; y: number; power: number }) => void
 }
 
 const TAU = Math.PI * 2
@@ -53,15 +55,17 @@ function metal(ctx: Ctx, x0: number, x1: number, dark = 0) {
  * - shake it (fast back-and-forth drags) to build pressure
  * - tap to crack it open: the spray scales with the pressure
  */
-export default function Can({ width = 200, showGauge = false, onPressure }: Props) {
+export default function Can({ width = 200, showGauge = false, onPressure, onCrack }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const gaugeRef = useRef<HTMLSpanElement>(null)
   const [pssst, setPssst] = useState(0)
   const reduced = usePrefersReducedMotion()
   const pressureCb = useRef(onPressure)
+  const crackCb = useRef(onCrack)
   useEffect(() => {
     pressureCb.current = onPressure
+    crackCb.current = onCrack
   })
   const height = Math.round(width * 2.05)
 
@@ -108,12 +112,19 @@ export default function Can({ width = 200, showGauge = false, onPressure }: Prop
       speed: 0,
     }))
 
+    let reseal = 0
     const crack = () => {
+      if (isOpen) return
       const r = canvas.getBoundingClientRect()
-      fizz({ x: r.left + r.width / 2, y: r.top + topY, power: 1.2 + pressure * 5 })
+      const mouth = { x: r.left + r.width / 2, y: r.top + topY }
+      fizz({ ...mouth, power: 1.2 + pressure * 5 })
+      crackCb.current?.({ ...mouth, power: pressure })
       isOpen = true
       setPssst((n) => n + 1)
       pressure = 0
+      // a fresh can a moment later, so you can go again
+      clearTimeout(reseal)
+      reseal = window.setTimeout(() => (isOpen = false), 2600)
     }
     const onDown = (e: PointerEvent) => {
       dragging = true
@@ -129,9 +140,11 @@ export default function Can({ width = 200, showGauge = false, onPressure }: Prop
       angle -= dx / circ
       vel = -dx / circ
       const dir = Math.sign(dx)
-      if (dir && dir !== lastDir && Math.abs(dx) > 3) pressure = Math.min(1, pressure + 0.06)
+      if (!isOpen) {
+        if (dir && dir !== lastDir && Math.abs(dx) > 3) pressure = Math.min(1, pressure + 0.06)
+        pressure = Math.min(1, pressure + Math.abs(dx) * 0.0006)
+      }
       if (dir) lastDir = dir
-      pressure = Math.min(1, pressure + Math.abs(dx) * 0.0006)
     }
     const onUp = () => {
       if (!dragging) return
@@ -408,6 +421,7 @@ export default function Can({ width = 200, showGauge = false, onPressure }: Prop
 
     return () => {
       alive = false
+      clearTimeout(reseal)
       cancelAnimationFrame(raf)
       stage.removeEventListener('pointerdown', onDown)
       stage.removeEventListener('pointermove', onMove)
