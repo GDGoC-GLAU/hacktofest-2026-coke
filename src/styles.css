@@ -1425,7 +1425,7 @@ section[id] {
   height: 50px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.25), transparent);
+  background: radial-gradient(closest-side, var(--glow, rgba(255, 255, 255, 0.25)), transparent);
   pointer-events: none;
 }
 .fridge-can {
