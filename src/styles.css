@@ -844,7 +844,6 @@ section[id] {
 }
 .step-n {
   display: block;
-  font-family: var(--display);
 }
 .step h3 {
   margin: 12px 0 6px;
