@@ -409,7 +409,6 @@ export default function Can({ width = 200, onPressure, onCrack }: Props) {
       canvas.style.transform = j
         ? `rotate(${(Math.random() - 0.5) * j}deg) translate(${(Math.random() - 0.5) * j}px, ${(Math.random() - 0.5) * j}px)`
         : ''
-      if (gaugeRef.current) gaugeRef.current.style.width = `${pressure * 100}%`
       pressureCb.current?.(pressure)
       draw()
       raf = requestAnimationFrame(frame)
