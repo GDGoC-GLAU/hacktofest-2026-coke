@@ -77,7 +77,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-end">
-          <span className="nav-date">{EVENT.dateLabel}</span>
           <button
             className="theme-toggle"
             type="button"
