@@ -1077,6 +1077,61 @@ h3 {
   width: clamp(110px, 14vw, 190px);
 }
 
+/* circle badge */
+.circle-text {
+  display: block;
+}
+.ct-bg {
+  fill: var(--white);
+}
+.ct-spin {
+  transform-origin: 100px 100px;
+  animation: ct-spin 14s linear infinite;
+}
+@keyframes ct-spin {
+  to { transform: rotate(360deg); }
+}
+.ct-text {
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 17px;
+  fill: var(--red);
+}
+.ct-num {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 58px;
+  fill: var(--ink);
+}
+.ct-sub {
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  fill: var(--ink);
+}
+.final-mega {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+.final-badge {
+  position: absolute;
+  right: -110px;
+  top: -30px;
+  width: 140px;
+  filter: drop-shadow(0 10px 18px rgba(17, 18, 20, 0.18));
+}
+@media (max-width: 700px) {
+  .final-badge {
+    right: -20px;
+    top: -50px;
+    width: 96px;
+  }
+}
+
 }
 
 /* ---------- inner pages ---------- */
