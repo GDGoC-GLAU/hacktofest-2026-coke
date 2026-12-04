@@ -1141,8 +1141,8 @@ section[id] {
   overflow: hidden;
   border: 2px solid var(--line);
   border-radius: 32px;
-  background: var(--white);
-  color: var(--ink);
+  background: #17191c;
+  color: var(--snow);
   text-align: center;
   text-decoration: none;
 }
