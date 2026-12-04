@@ -15,7 +15,7 @@ export interface LabelTheme {
   panel: string
 }
 
-/** Colourways: the silver original, black, red, gold and cherry. */
+/** Colourways: silver, black, red, gold and cherry. */
 export const THEMES = {
   diet: {
     base: ['#eceef1', '#dcdfe3'],
@@ -51,15 +51,15 @@ export const THEMES = {
     panel: '#ffffff',
   },
   gold: {
-    base: ['#f0c95c', '#b8862a'],
-    brush: ['#ffe9a8', '#94661a'],
-    band: '#111214',
-    wordA: '#111214',
-    wordB: '#5a3f0a',
-    ink: '#111214',
+    base: ['#f3d27a', '#c8962f'],
+    brush: ['#fff1c4', '#a37820'],
+    band: '#7a1020',
+    wordA: '#7a1020',
+    wordB: '#2b1a05',
+    ink: '#2b1a05',
     accent: '#7a1020',
-    soft: '#4b3a14',
-    panel: '#2b2108',
+    soft: '#5a3f0a',
+    panel: '#3b2a08',
   },
   cherry: {
     base: ['#5c0a26', '#3a0516'],
@@ -101,21 +101,29 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
     }
     g.globalAlpha = 1
 
-    // red band with a curved trailing edge, plus a pinstripe that follows it
+    // rims: a band of colour top and bottom with a hairline inside it
     g.fillStyle = theme.band
-    g.beginPath()
-    g.moveTo(w * 0.03, 0)
-    g.lineTo(w * 0.12, 0)
-    g.bezierCurveTo(w * 0.16, h * 0.35, w * 0.09, h * 0.65, w * 0.14, h)
-    g.lineTo(w * 0.03, h)
-    g.closePath()
-    g.fill()
+    g.fillRect(0, 0, w + 1, h * 0.045)
+    g.fillRect(0, h * 0.955, w + 1, h * 0.045)
+    g.fillRect(0, h * 0.058, w + 1, Math.max(1, h * 0.003))
+    g.fillRect(0, h * 0.939, w + 1, Math.max(1, h * 0.003))
+
+    // a trail of rising bubbles down the left edge: dense at the bottom, sparse at the top
+    let seed = 7
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
     g.strokeStyle = theme.band
-    g.lineWidth = Math.max(2, h * 0.004)
-    g.beginPath()
-    g.moveTo(w * 0.145, 0)
-    g.bezierCurveTo(w * 0.185, h * 0.35, w * 0.115, h * 0.65, w * 0.165, h)
-    g.stroke()
+    g.fillStyle = theme.band
+    for (let k = 0; k < 46; k++) {
+      const t = Math.pow(rnd(), 0.55) // more near 1 = bottom
+      const y = h * (0.09 + t * 0.83)
+      const x = w * (0.04 + rnd() * 0.12)
+      const r = h * (0.004 + (1 - t) * 0.02 * rnd() + 0.004 * rnd())
+      g.lineWidth = Math.max(1, r * 0.28)
+      g.beginPath()
+      g.arc(x, y, r, 0, Math.PI * 2)
+      if (rnd() > 0.55) g.fill()
+      else g.stroke()
+    }
 
     // vertical wordmark, reading bottom to top: HACK in red, TOPUS in black
     g.save()
@@ -154,7 +162,13 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
     g.fillStyle = theme.ink
     g.fillRect(left, h * 0.575, w * 0.09, 2)
     text('15–16 · 02 · 2027', left, h * 0.62, h * 0.032, theme.soft, 700, 'Inter')
-    text('36 HOURS', left, h * 0.665, h * 0.032, theme.soft, 800, 'Inter')
+    // a big outlined 36, the hours
+    g.font = `900 ${h * 0.2}px Archivo, "Arial Narrow", sans-serif`
+    stretch(g, 'condensed')
+    g.lineWidth = Math.max(1.5, h * 0.004)
+    g.strokeStyle = theme.accent
+    g.strokeText('36', left - h * 0.005, h * 0.84)
+    text('HRS', left + g.measureText('36').width + h * 0.012, h * 0.84, h * 0.04, theme.accent, 900)
 
     // back panel: a "nutrition" box and the organisers
     const bx = w * 0.66
