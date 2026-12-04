@@ -230,8 +230,8 @@ h3 {
   gap: 16px;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 8px 8px 8px 10px;
-  border-radius: 16px;
+  padding: 7px 7px 7px 12px;
+  border-radius: 18px;
   border: 1px solid transparent;
 }
 .nav-scrolled .nav-bar,
