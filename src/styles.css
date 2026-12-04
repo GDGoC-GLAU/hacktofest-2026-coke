@@ -674,7 +674,6 @@ h3 {
   display: block;
   width: 0;
   height: 100%;
-  background: repeating-linear-gradient(-45deg, var(--red) 0 8px, #ff3355 8px 16px);
 }
 
 /* ---------- marquee ---------- */
