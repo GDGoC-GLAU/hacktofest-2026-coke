@@ -30,6 +30,14 @@ export default function Home() {
     return () => clearTimeout(id)
   }, [])
 
+  // footer links like /#team land here: jump to the section once the scroll scenes have settled
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const id = setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 1000)
+    return () => clearTimeout(id)
+  }, [hash])
+
   return (
     <>
       <Hero />
