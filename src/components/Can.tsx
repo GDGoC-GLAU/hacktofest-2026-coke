@@ -57,7 +57,6 @@ function metal(ctx: Ctx, x0: number, x1: number, dark = 0) {
 export default function Can({ width = 200, onPressure, onCrack }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const gaugeRef = useRef<HTMLSpanElement>(null)
   const [pssst, setPssst] = useState(0)
   const reduced = usePrefersReducedMotion()
   const pressureCb = useRef(onPressure)
