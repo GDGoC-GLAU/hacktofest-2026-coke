@@ -673,7 +673,6 @@ h3 {
 .gauge-fill {
   display: block;
   width: 0;
-  height: 100%;
 }
 
 /* ---------- marquee ---------- */
