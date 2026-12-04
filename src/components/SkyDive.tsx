@@ -69,3 +69,119 @@ function word(text: string, scale: number) {
   return mesh
 }
 
+/**
+ * Pinned for a few screens: a spinning can drops through drifting clouds
+ * along a steep diagonal while the sentence flies past it word by word.
+ */
+export default function SkyDive({ sentence }: { sentence: string }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const canvas = canvasRef.current
+    if (!section || !canvas) return
+    const stage = createStage(canvas, { fov: 35, z: 6 })
+    if (!stage) return
+    stage.scene.add(new THREE.AmbientLight('#cfe7f5', 1.6))
+
+    const tilt = new THREE.Group()
+    tilt.rotation.z = 0.5
+    const holder = new THREE.Group()
+    const floater = new THREE.Group()
+    const can = createCan('diet', window.innerWidth < 860 ? 0.7 : 1)
+    floater.add(can.group)
+    holder.add(floater)
+    tilt.add(holder)
+    stage.scene.add(tilt)
+    const glow = new THREE.PointLight('#e4002b', 12, 6, 0.8)
+    glow.position.set(0, 0, 1.2)
+    holder.add(glow)
+    holder.position.set(xy(-4).x, xy(-4).y, 0)
+
+    const tex = puffTexture()
+    const clouds = new THREE.Group()
+    const c1 = cloud(tex)
+    const c2 = cloud(tex)
+    clouds.add(c1, c2)
+    clouds.position.z = 10
+    stage.scene.add(clouds)
+
+    const narrow = window.innerWidth < 860
+    const words = new THREE.Group()
+    sentence
+      .toUpperCase()
+      .split(' ')
+      .forEach((w) => {
+        const m = word(w, narrow ? 0.55 : 1)
+        m.position.set(xy(7).x, xy(7).y, 2)
+        words.add(m)
+      })
+    stage.scene.add(words)
+    // repaint words once Archivo has loaded
+    document.fonts?.ready.then(() => {
+      words.children.forEach((m, i) => {
+        const fresh = word(sentence.toUpperCase().split(' ')[i], narrow ? 0.55 : 1)
+        const mesh = m as THREE.Mesh
+        ;(mesh.material as THREE.MeshBasicMaterial).map = (fresh.material as THREE.MeshBasicMaterial).map
+        mesh.geometry = fresh.geometry
+      })
+    })
+
+    const ctx = gsap.context(() => {
+      gsap
+        .timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.5 } })
+        .to(section, { backgroundColor: '#cfe2ec', duration: 0.1 })
+        .to(clouds.position, { z: 0, duration: 0.3 }, 0)
+        .to(holder.position, { x: 0, y: 0, duration: 0.3, ease: 'back.out(1.7)' })
+        .to(
+          words.children.map((w) => w.position),
+          {
+            keyframes: [
+              { x: 0, y: 0, z: -1 },
+              { ...xy(-7), z: -7 },
+            ],
+            stagger: 0.3,
+          },
+          0,
+        )
+        .to(holder.position, { ...xy(4), duration: 0.5, ease: 'back.in(1.7)' })
+        .to(clouds.position, { z: 7, duration: 0.5 })
+    }, section)
+
+    const D = 15
+    const stop = stage.start((t) => {
+      // clouds stream up past the can on the same diagonal, on a loop
+      ;[c1, c2].forEach((c, i) => {
+        const p = (t / 6 + i * 0.5) % 1
+        c.position.set(xy(D).x - Math.cos(ANGLE) * D * 2 * p, xy(D).y + Math.sin(ANGLE) * D * 2 * p, 0)
+      })
+      if (reduced) return
+      can.group.rotation.y = (t / 1.7) * Math.PI * 2
+      float(floater, t * 3, 2, 1.6)
+    })
+    return () => {
+      ctx.revert()
+      stop()
+      tex.dispose()
+    }
+  }, [sentence, reduced])
+
+  if (!hasWebGL) {
+    return (
+      <section className="skydive skydive-flat">
+        <h2 className="mega red-text">{sentence}</h2>
+      </section>
+    )
+  }
+
+  return (
+    <section className="skydive" ref={sectionRef}>
+      <h2 className="sr-only">{sentence}</h2>
+      <div className="skydive-stage" aria-hidden="true">
+        <canvas ref={canvasRef} />
+      </div>
+    </section>
+  )
+}
