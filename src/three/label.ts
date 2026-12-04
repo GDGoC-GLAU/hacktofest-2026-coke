@@ -13,6 +13,8 @@ export interface LabelTheme {
   accent: string
   soft: string
   panel: string
+  /** Lacquer: glossy unless a colourway says otherwise (zero is satin). */
+  finish?: { roughness: number; clearcoat: number }
 }
 
 /** Colourways: pearl silver, matte black, deep crimson, champagne gold and cherry wine. */
