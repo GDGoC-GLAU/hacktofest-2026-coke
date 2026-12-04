@@ -37,7 +37,7 @@ export default function StepsRoll({ steps, title }: { steps: Step[]; title: stri
       const holder = new THREE.Group()
       const lie = new THREE.Group()
       const spin = new THREE.Group()
-      const can = createCan('classic', SCALE)
+      const can = createCan('diet', SCALE)
       spin.add(can.group)
       lie.add(spin)
       holder.add(lie)
@@ -45,6 +45,26 @@ export default function StepsRoll({ steps, title }: { steps: Step[]; title: stri
       holder.rotation.y = 0.75
       holder.rotation.x = -0.18
       stage.scene.add(holder)
+
+      // a soft contact shadow on the floor: it stays flat under the can and doesn't roll with it
+      const sc = document.createElement('canvas')
+      sc.width = sc.height = 128
+      const sg = sc.getContext('2d')!
+      const grad = sg.createRadialGradient(64, 64, 0, 64, 64, 64)
+      grad.addColorStop(0, 'rgba(0,0,0,0.42)')
+      grad.addColorStop(0.45, 'rgba(0,0,0,0.2)')
+      grad.addColorStop(1, 'rgba(0,0,0,0)')
+      sg.fillStyle = grad
+      sg.fillRect(0, 0, 128, 128)
+      const shadowTex = new THREE.CanvasTexture(sc)
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(1, 1),
+        new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }),
+      )
+      shadow.rotation.x = -Math.PI / 2
+      shadow.rotation.z = -holder.rotation.y // lie along the can's length
+      shadow.scale.set(RADIUS * 2.6, 1.95 * SCALE * 1.15, 1)
+      stage.scene.add(shadow)
 
       // the floor sits 16% up from the bottom of the screen
       const half = () => Math.tan(((stage.camera.fov / 2) * Math.PI) / 180) * stage.camera.position.z
@@ -56,7 +76,9 @@ export default function StepsRoll({ steps, title }: { steps: Step[]; title: stri
         const hw = hh * stage.camera.aspect
         x += (target - x) * Math.min(1, dt * 10)
         const px = -hw * 0.78 + x * hw * 1.56
-        holder.position.set(px, -hh + hh * 2 * 0.16 + RADIUS * 1.05, 0)
+        const floor = -hh + hh * 2 * 0.16
+        holder.position.set(px, floor + RADIUS * 1.05, 0)
+        shadow.position.set(px, floor + 0.01, 0)
         // rolling without slipping: distance travelled / radius
         spin.rotation.y = -px / RADIUS
       })

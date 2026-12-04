@@ -33,6 +33,11 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     let captured = false
     let lastX = 0
     let lastT = 0
+    let startX = 0
+    let startY = 0
+    // touch: don't take the gesture until it's clearly sideways, or a vertical scroll would nudge the row
+    let locked = false
+    let drifting = 0
     let prev = performance.now()
     let raf = 0
     const drift = reduced ? 0 : -28 // px per second
@@ -58,7 +63,10 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       if (!dragging) {
         x += vel * dt
         vel *= Math.pow(0.04, dt) // fling decays over about a second
-        if (!hovering && Math.abs(vel) < 40) x += drift * dt
+        // ease the drift in and out rather than stopping dead when the pointer passes over
+        const want = !hovering && Math.abs(vel) < 40 ? drift : 0
+        drifting += (want - drifting) * Math.min(1, dt * 3)
+        x += drifting * dt
       }
       wrap()
       tr.style.transform = `translate3d(${x}px,0,0)`
@@ -71,12 +79,28 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       captured = false
       moved = 0
       vel = 0
-      lastX = e.clientX
+      startX = lastX = e.clientX
+      startY = e.clientY
       lastT = performance.now()
+      locked = e.pointerType === 'mouse'
     }
     const move = (e: PointerEvent) => {
       if (!dragging) return
       const now = performance.now()
+      if (!locked) {
+        const ax = Math.abs(e.clientX - startX)
+        const ay = Math.abs(e.clientY - startY)
+        if (ax < 8 && ay < 8) return
+        if (ay >= ax) {
+          // a vertical scroll: let the page have it
+          dragging = false
+          return
+        }
+        locked = true
+        lastX = e.clientX
+        lastT = now
+        return
+      }
       const dx = e.clientX - lastX
       x += dx
       moved += Math.abs(dx)
@@ -95,6 +119,12 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       dragging = false
       vp.classList.remove('grabbing')
       if (performance.now() - lastT > 80) vel = 0
+    }
+    // the browser took the gesture over (it became a scroll): no fling
+    const cancel = () => {
+      dragging = false
+      vel = 0
+      vp.classList.remove('grabbing')
     }
     // a drag shouldn't count as a click on the contact link underneath
     const click = (e: MouseEvent) => {
@@ -116,7 +146,7 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     vp.addEventListener('pointerdown', down)
     vp.addEventListener('pointermove', move)
     vp.addEventListener('pointerup', up)
-    vp.addEventListener('pointercancel', up)
+    vp.addEventListener('pointercancel', cancel)
     vp.addEventListener('click', click, true)
     vp.addEventListener('pointerenter', enter)
     vp.addEventListener('pointerleave', leave)
@@ -128,7 +158,7 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       vp.removeEventListener('pointerdown', down)
       vp.removeEventListener('pointermove', move)
       vp.removeEventListener('pointerup', up)
-      vp.removeEventListener('pointercancel', up)
+      vp.removeEventListener('pointercancel', cancel)
       vp.removeEventListener('click', click, true)
       vp.removeEventListener('pointerenter', enter)
       vp.removeEventListener('pointerleave', leave)

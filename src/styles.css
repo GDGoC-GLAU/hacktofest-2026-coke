@@ -129,47 +129,85 @@ h3 {
   justify-items: center;
   background: var(--red);
   color: var(--snow);
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
 }
+/* leaving: the whole lid slides up and off, on the GPU */
 .loader-out {
-  clip-path: inset(0 0 100% 0);
+  transform: translateY(-100%);
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .ld-mark {
   width: clamp(110px, 13vw, 150px);
-  height: auto;
+  aspect-ratio: 64 / 88;
+}
+/* the logo's tilt; its children can lean in 3D inside it */
+.ld-turn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-22deg);
+  perspective: 420px;
+}
+.ld-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 .ld-score {
-  fill: transparent;
+  fill: none;
   stroke: var(--red-dark);
   stroke-width: 2.2;
-  transition: fill 0.12s 0.18s;
+}
+.ld-hole {
+  fill: #6e0014;
+  opacity: 0;
+  will-change: opacity;
 }
 .ld-tab {
   fill: var(--snow);
-  transform-origin: 50px 47px;
-  /* lifting the tab: its far end tips up towards you, so it shortens around the rivet */
-  transition: transform 0.38s cubic-bezier(0.5, 0, 0.2, 1.4);
+  /* hinge on the rivet */
+  transform-origin: 50% 46.6%;
+  will-change: transform;
+  filter: drop-shadow(0 2px 0 rgba(110, 0, 20, 0.35));
 }
-.ld-fizz circle {
-  fill: var(--snow);
+.ld-fizz {
+  position: absolute;
+  left: 50%;
+  top: 22.7%;
+}
+.ld-fizz i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: var(--snow);
   opacity: 0;
+  will-change: transform, opacity;
 }
+/* the crack: press down a touch, then the far end lifts towards you on the rivet */
 .loader-crack .ld-tab,
 .loader-out .ld-tab {
-  transform: scale(0.96, 0.52);
+  animation: ld-lift 0.62s cubic-bezier(0.45, 0, 0.15, 1) forwards;
 }
-.loader-crack .ld-score,
-.loader-out .ld-score {
-  fill: #6e0014;
+@keyframes ld-lift {
+  0% { transform: rotateX(0deg); }
+  22% { transform: rotateX(-9deg); }
+  100% { transform: rotateX(62deg); }
 }
-.loader-crack .ld-fizz circle {
-  animation: ld-fizz 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) 0.2s both;
+.loader-crack .ld-hole,
+.loader-out .ld-hole {
+  opacity: 1;
+  transition: opacity 0.18s ease-out 0.3s;
+}
+.loader-crack .ld-fizz i {
+  animation: ld-fizz 0.8s cubic-bezier(0.15, 0.7, 0.3, 1) both;
 }
 @keyframes ld-fizz {
-  0% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); }
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) - 50%), calc(var(--dy) - 50%)) scale(1); }
 }
 .ld-word {
   margin: 26px 0 0;

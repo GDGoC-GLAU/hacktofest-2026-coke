@@ -10,6 +10,7 @@ import Countdown from './Countdown'
 import RegisterButton from './RegisterButton'
 import SplitText from './SplitText'
 import { usePrefersReducedMotion } from './hooks'
+import { introDone } from './intro'
 
 const CANS: ThemeName[] = ['diet', 'zero', 'classic', 'gold']
 
@@ -58,12 +59,14 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       if (!reduced && window.scrollY < 20) {
-        gsap
-          .timeline({ defaults: { duration: 3, ease: 'back.out(1.4)' }, delay: 1 })
+        // the two cans fly in as the loading screen clears, not behind it
+        const fly = gsap
+          .timeline({ defaults: { duration: 2.4, ease: 'back.out(1.4)' }, paused: true })
           .from(a.intro.position, { y: -5, x: 1 }, 0)
           .from(a.intro.rotation, { z: 3 }, 0)
           .from(b.intro.position, { y: 5, x: 1 }, 0)
           .from(b.intro.rotation, { z: 3 }, 0)
+        introDone.then(() => fly.play())
       }
 
       gsap

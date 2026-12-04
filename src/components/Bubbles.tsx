@@ -156,6 +156,11 @@ export default function Bubbles() {
       prev = now
       t += 0.016 * dt
       scrollBoost *= Math.pow(0.95, dt)
+      // while the intro plays, leave every frame to the loader
+      if (document.documentElement.dataset.intro) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
       ctx.clearRect(0, 0, w, h)
       ctx.globalAlpha = 1
       sprite = document.documentElement.dataset.theme === 'dark' ? sprites.dark : sprites.light

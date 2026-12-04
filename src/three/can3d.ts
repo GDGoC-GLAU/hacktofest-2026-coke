@@ -100,7 +100,14 @@ export function createCan(theme: ThemeName = 'diet', scale = 1) {
 
   body.add(new THREE.Mesh(shellGeo, metal))
 
-  const labelMat = new THREE.MeshStandardMaterial({ map: labelTexture(theme), metalness: 0.55, roughness: 0.24 })
+  // printed aluminium under a clear varnish: the metal stays a little soft, the lacquer gives the sharp highlight
+  const labelMat = new THREE.MeshPhysicalMaterial({
+    map: labelTexture(theme),
+    metalness: 0.6,
+    roughness: 0.32,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+  })
   const label = new THREE.Mesh(labelGeo, labelMat)
   label.position.y = LABEL_BOTTOM + LABEL_H / 2
   // turn the sleeve so the wordmark and front copy face the camera
@@ -144,6 +151,20 @@ export const hasWebGL = (() => {
   }
 })()
 
+// While the intro plays (html[data-intro]), stages wait to start their renderers
+// and don't draw, so the loader's animation gets every frame. The canvases keep
+// showing their last frame meanwhile, which is all the sliding lid reveals.
+const ric = (cb: () => void) => (window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 3000 }) : window.setTimeout(cb, 200))
+const held = new Set<() => void>()
+const introOn = () => !!document.documentElement.dataset.intro
+if (typeof window !== 'undefined') {
+  window.addEventListener('intro-done', () => {
+    const queue = [...held]
+    held.clear()
+    queue.forEach((boot) => ric(boot))
+  })
+}
+
 export interface Stage {
   scene: THREE.Scene
   camera: THREE.PerspectiveCamera
@@ -175,6 +196,10 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   const boot = () => {
     if (renderer || failed) return
+    if (introOn()) {
+      held.add(boot)
+      return
+    }
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
     } catch {
@@ -215,9 +240,8 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
   let visible = false
   // start the renderer while the browser is idle, never in the middle of a scroll;
   // coming near the screen first is the fallback
-  const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
   const cic = window.cancelIdleCallback ?? window.clearTimeout
-  const idle = ric(boot, { timeout: 3000 })
+  const idle = ric(boot)
   const near = new IntersectionObserver(([e]) => e.isIntersecting && boot(), { rootMargin: '150% 0px' })
   near.observe(canvas)
   const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '60px 0px' })
@@ -234,7 +258,7 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
         raf = requestAnimationFrame(frame)
         const dt = Math.min(0.05, (now - prev) / 1000)
         prev = now
-        if (!renderer) return
+        if (!renderer || introOn()) return
         if (warm) {
           // one render ahead of time so the shaders are compiled before it scrolls in
           warm = false
@@ -250,6 +274,7 @@ export function createStage(canvas: HTMLCanvasElement, { fov = 30, z = 6 } = {})
       return () => {
         cancelAnimationFrame(raf)
         cic(idle)
+        held.delete(boot)
         ro.disconnect()
         near.disconnect()
         io.disconnect()
