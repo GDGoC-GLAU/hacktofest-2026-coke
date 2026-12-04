@@ -20,7 +20,7 @@ export interface LabelTheme {
 /** Colourways: pearl silver, matte black, deep crimson, champagne gold and cherry wine. */
 export const THEMES = {
   diet: {
-    base: ['#f3f2ef', '#d8d6d1'],
+    base: ['#e6e8eb', '#b9bdc3'],
     brush: ['#ffffff', '#c2bfb8'],
     band: '#d1001f',
     wordA: '#d1001f',
