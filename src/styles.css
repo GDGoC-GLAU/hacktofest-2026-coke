@@ -324,9 +324,10 @@ h3 {
   gap: 8px;
 }
 .nav-cta {
-  --pad: 10px 16px;
+  --pad: 0 18px;
+  height: 44px;
   font-size: 14px !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
 }
 .theme-toggle {
   display: grid;
