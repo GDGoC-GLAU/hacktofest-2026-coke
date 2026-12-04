@@ -21,7 +21,7 @@ export interface LabelTheme {
 export const THEMES = {
   diet: {
     base: ['#e6e8eb', '#b9bdc3'],
-    brush: ['#ffffff', '#c2bfb8'],
+    brush: ['#ffffff', '#9fa4ab'],
     band: '#d1001f',
     wordA: '#d1001f',
     wordB: '#16171a',
