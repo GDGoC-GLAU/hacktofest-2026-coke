@@ -65,8 +65,8 @@ export const THEMES = {
     panel: '#3a2d12',
   },
   cherry: {
-    base: ['#4d0a1f', '#260310'],
-    brush: ['#7d1838', '#14020a'],
+    base: ['#5c0d2d', '#320517'],
+    brush: ['#7e1a41', '#1d020c'],
     band: '#ff5c7c',
     wordA: '#ff5c7c',
     wordB: '#fbeff2',
