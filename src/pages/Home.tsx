@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import AltSteps from '../components/AltSteps'
 import CircleText from '../components/CircleText'
 import CountUp from '../components/CountUp'
