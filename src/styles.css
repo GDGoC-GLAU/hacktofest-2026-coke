@@ -506,11 +506,11 @@ h3 {
   font-family: var(--display);
   font-stretch: 75%;
   font-weight: 800;
-  font-size: clamp(26px, 3.2vw, 40px);
+  font-size: clamp(26px, 3.2vw, 44px);
   line-height: 1.1;
   text-transform: uppercase;
   opacity: 0;
-  animation: rise 0.7s 1.9s forwards;
+  animation: rise 0.7s 2.1s forwards;
 }
 .countdown,
 .hero-ctas,
@@ -518,9 +518,9 @@ h3 {
   opacity: 0;
   animation: rise 0.7s forwards;
 }
-.hero-copy .countdown { animation-delay: 2.1s; }
-.hero-ctas { animation-delay: 2.3s; }
-.hero-hint { animation-delay: 2.6s; }
+.hero3d-intro .countdown { animation-delay: 2.3s; }
+.hero-ctas { animation-delay: 2.5s; }
+.hero-hint { animation-delay: 2.8s; }
 @keyframes rise {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -528,6 +528,7 @@ h3 {
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 28px;
 }
