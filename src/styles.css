@@ -1664,6 +1664,9 @@ section[id] {
   text-transform: uppercase;
   opacity: 0.7;
 }
+.prize-rank {
+  font-family: var(--display);
+}
 .prize-big-1st li::marker {
   color: var(--white);
 }
