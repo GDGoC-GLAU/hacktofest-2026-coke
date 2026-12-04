@@ -35,33 +35,15 @@ export default function Home() {
       <Marquee items={MARQUEE} />
 
       <section className="section">
-        <div className="split">
-          <Reveal variant="left">
-            <p className="kicker">The formula</p>
-            <h2 className="section-title">
-              One day. Ice cold.
-              <br />
-              <span className="red-text">Totally carbonated.</span>
-            </h2>
-            <p className="lead">
-              On 15 February, GLA University turns into a fridge full of ideas. Grab a team, crack open a problem and ship something
-              crisp before the fizz runs out.
-            </p>
-            <p className="muted">
-              No themes, no restrictions on stack. Mentors on the floor, workshops through the day, and enough caffeine to keep every
-              build sharp. First hackathon or fiftieth, you'll leave buzzing.
-            </p>
-          </Reveal>
-          <div className="stats">
-            {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 100} variant="zoom" className="stat">
-                <span className="stat-num">
-                  <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
-                </span>
-                <span className="stat-label">{s.label}</span>
-              </Reveal>
-            ))}
-          </div>
+        <div className="stats stats-row">
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} delay={i * 100} variant="zoom" className="stat">
+              <span className="stat-num">
+                <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
+              </span>
+              <span className="stat-label">{s.label}</span>
+            </Reveal>
+          ))}
         </div>
       </section>
 
