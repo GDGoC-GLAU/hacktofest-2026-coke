@@ -413,6 +413,7 @@ export default function Can({ width = 200, showGauge = false }: Props) {
   return (
     <div
       className="can-stage"
+      data-cursor="SHAKE"
       ref={stageRef}
       role="button"
       tabIndex={0}

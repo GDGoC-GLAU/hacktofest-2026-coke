@@ -143,7 +143,7 @@ export default function Fridge() {
           </svg>
         </button>
         {hasWebGL ? (
-          <canvas className="fridge-can" ref={canvasRef} aria-label="Prize can. Drag to turn it." role="img" />
+          <canvas className="fridge-can" data-cursor="SPIN" ref={canvasRef} aria-label="Prize can. Drag to turn it." role="img" />
         ) : (
           <div className="fridge-can fridge-can-2d">
             <Can width={190} />

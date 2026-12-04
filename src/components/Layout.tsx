@@ -3,6 +3,7 @@ import Footer from './Footer'
 import Loader from './Loader'
 import Navbar from './Navbar'
 import Bubbles from './Bubbles'
+import Cursor from './Cursor'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -18,6 +19,7 @@ export default function Layout() {
       </main>
       <Footer />
       <ScrollRestoration />
+      <Cursor />
     </>
   )
 }
