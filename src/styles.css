@@ -892,56 +892,179 @@ h3 {
   }
 }
 
-/* shake section */
-.shake {
+/* shake stage: dark, with the can centre and a live pressure readout */
+.shake-stage {
+  --p: 0;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 40px;
+  gap: clamp(20px, 4vw, 60px);
+  min-height: 100svh;
+  padding: 100px clamp(18px, 5vw, 64px);
+  background: radial-gradient(ellipse at 50% 60%, #26282c, #0d0e10 70%);
+  color: var(--white);
 }
-.shake .section-heading {
-  text-align: left;
-  margin: 0 0 24px;
+.shake-word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 34vw;
+  line-height: 1;
+  transform: translate(calc((var(--p) * 10px) * var(--jx, 1)), 0) rotate(calc(var(--p) * -2deg));
+}
+.shake-word span {
+  grid-area: 1 / 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.09);
+}
+.shake-word .shake-word-fill {
+  color: var(--red);
+  -webkit-text-stroke: 0;
+  clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0);
+  opacity: 0.9;
+}
+.shake-copy,
+.shake-can,
+.shake-meter {
+  position: relative;
+}
+.shake-copy {
+  max-width: 400px;
+}
+.shake-copy .section-title {
+  color: var(--white);
+  font-size: clamp(44px, 5.5vw, 84px);
 }
 .shake-steps {
-  margin: 0;
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
   counter-reset: s;
-  display: grid;
-  gap: 14px;
+  color: #c9cdd2;
+  font-size: 17px;
 }
 .shake-steps li {
   counter-increment: s;
   position: relative;
-  padding-left: 44px;
-  font-size: 18px;
+  padding-left: 30px;
 }
 .shake-steps li::before {
   content: counter(s);
   position: absolute;
   left: 0;
-  top: -6px;
+  top: -2px;
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
-  font-size: 34px;
-  line-height: 1;
+  font-size: 22px;
+  line-height: 1.1;
   color: var(--red);
+}
+.shake-steps b {
+  color: var(--white);
 }
 .shake-can {
   display: grid;
   place-items: center;
-  padding: 20px 0;
-  border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 50% 90%, rgba(17, 18, 20, 0.12), transparent 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.2));
-  border: 1px solid var(--line);
 }
-@media (max-width: 860px) {
-  .shake {
+.shake-can::after {
+  content: '';
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: 260px;
+  height: 40px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(228, 0, 43, calc(0.15 + var(--p) * 0.6)), transparent);
+  z-index: -1;
+}
+.shake-meter {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  justify-self: start;
+  height: min(52vh, 420px);
+}
+.meter-bar {
+  position: relative;
+  width: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.meter-fill {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--p) * 100%);
+  background: linear-gradient(0deg, #ff3355, var(--red));
+}
+.meter-read {
+  display: grid;
+  align-content: end;
+}
+.meter-num {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(90px, 11vw, 160px);
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.meter-num small {
+  font-size: 0.35em;
+  color: var(--red);
+}
+.meter-mood {
+  margin-top: 10px;
+  font-weight: 700;
+  color: #c9cdd2;
+}
+@media (max-width: 980px) {
+  .shake-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shake-copy {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .shake-stage {
     grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .shake-steps li {
+    text-align: left;
+  }
+  .shake-meter {
+    height: auto;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-self: center;
+  }
+  .meter-bar {
+    width: 220px;
+    height: 12px;
+  }
+  .meter-fill {
+    inset: 0 auto 0 0;
+    width: calc(var(--p) * 100%);
+    height: auto;
+  }
+  .meter-read {
+    justify-items: center;
   }
 }
 
@@ -1033,7 +1156,9 @@ h3 {
   border: 2px solid var(--line);
   border-radius: 32px;
   background: var(--white);
+  color: var(--ink);
   text-align: center;
+  text-decoration: none;
 }
 .member:hover {
   border-color: var(--red);
@@ -1058,11 +1183,8 @@ h3 {
   font-size: 40px;
   color: var(--muted);
 }
-.member figcaption {
-  display: grid;
-  gap: 6px;
-}
 .member-name {
+  margin-bottom: 6px;
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
@@ -1092,7 +1214,7 @@ h3 {
   transform: translateY(120px);
 }
 .member:hover .member-contact,
-.member-contact:focus-visible {
+.member:focus-visible .member-contact {
   transform: none;
 }
 @media (hover: none) {
@@ -1302,106 +1424,150 @@ h3 {
   }
 }
 
-/* prize fridge */
+/* prize fridge: prize on the left, can under a spotlight on the right */
 .fridge {
   position: relative;
   z-index: 2;
   overflow: hidden;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
   min-height: 100svh;
-  padding: 100px 20px 50px;
+  padding: 100px max(clamp(18px, 5vw, 64px), calc((100vw - 1240px) / 2));
   color: var(--white);
-  text-align: center;
 }
-.fridge-rings {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 120vmin;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.fridge-rings path {
-  fill: rgba(255, 255, 255, 0.07);
-  transform-origin: 100px 100px;
-}
-.ring-outer {
-  animation: ct-spin 60s linear infinite;
-}
-.ring-inner {
-  animation: ct-spin 40s linear infinite reverse;
-}
-.fridge-head,
-.fridge-row,
-.fridge-text,
-.fridge .btn {
-  position: relative;
+.fridge-info {
+  display: grid;
+  justify-items: start;
+  gap: 26px;
 }
 .fridge .section-title {
   color: var(--white);
-  font-size: clamp(36px, 8.5vw, 84px);
+  font-size: clamp(40px, 5.4vw, 80px);
 }
-.fridge-row {
+.fridge-tabs {
+  display: flex;
+  gap: 8px;
+}
+.fridge-tabs button {
   display: grid;
-  grid-template-columns: auto auto auto;
-  align-items: center;
-  gap: clamp(8px, 3vw, 40px);
+  gap: 2px;
+  min-width: 96px;
+  padding: 10px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+}
+.fridge-tabs button:hover {
+  border-color: var(--white);
+}
+.fridge-tabs button.on {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--ink);
+}
+.fridge-tabs b {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fridge-tabs span {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.fridge-text p {
+  margin: 0;
+}
+.fridge-amt {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(80px, 10vw, 150px);
+  line-height: 0.85;
+}
+.fridge-rank {
+  margin-top: 14px !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.fridge-rank span {
+  font-weight: 500;
+  opacity: 0.7;
+}
+.fridge-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0.85;
+}
+.fridge-perks li::before {
+  content: '+ ';
+  font-weight: 700;
+}
+.fridge-shelf {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+/* spotlight from above and a pool of light on the floor */
+.fridge-shelf::before {
+  content: '';
+  position: absolute;
+  inset: -30% 10% 10%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.22), transparent 65%);
+  pointer-events: none;
+}
+.fridge-shelf::after {
+  content: '';
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 60%;
+  height: 50px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.25), transparent);
+  pointer-events: none;
 }
 .fridge-can {
-  width: min(44vh, 58vw, 420px);
-  height: min(44vh, 58vw, 420px);
+  position: relative;
+  z-index: 1;
+  width: min(70vh, 44vw, 560px);
+  height: min(70vh, 44vw, 560px);
   cursor: grab;
   touch-action: pan-y;
 }
 .fridge-can:active {
   cursor: grabbing;
 }
-.fridge-arrow {
-  display: grid;
-  place-items: center;
-  width: clamp(48px, 5vw, 72px);
-  height: clamp(48px, 5vw, 72px);
-  padding: 0;
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--white);
-  cursor: pointer;
-}
-.fridge-arrow:hover {
-  background: var(--white);
-  color: var(--ink);
-}
-.fridge-arrow svg {
-  width: 45%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.fridge-text p {
-  margin: 0;
-}
-.fridge-rank {
-  font-family: var(--display);
-  font-stretch: 62%;
-  font-weight: 900;
-  font-size: clamp(44px, 5vw, 72px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-.fridge-amt {
-  margin-top: 6px !important;
-  font-size: 22px;
-  font-weight: 700;
-}
-.fridge-perks {
-  margin-top: 4px !important;
-  opacity: 0.8;
+@media (max-width: 860px) {
+  .fridge {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .fridge-info {
+    justify-items: center;
+    order: 2;
+  }
+  .fridge-perks {
+    justify-content: center;
+  }
+  .fridge-can {
+    width: min(50vh, 86vw);
+    height: min(50vh, 86vw);
+  }
 }
 .btn-light {
   border: 2px solid var(--white);
@@ -1904,8 +2070,7 @@ h3 {
     animation: none;
     transition: none;
   }
-  .ct-spin,
-  .fridge-rings path {
+  .ct-spin {
     animation: none;
   }
   *,

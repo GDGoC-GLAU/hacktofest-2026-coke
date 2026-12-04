@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import AltSteps from '../components/AltSteps'
-import Can from '../components/Can'
 import CircleText from '../components/CircleText'
 import CountUp from '../components/CountUp'
 import Fridge from '../components/Fridge'
@@ -9,6 +8,7 @@ import Marquee from '../components/Marquee'
 import RegisterButton from '../components/RegisterButton'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
+import ShakeStage from '../components/ShakeStage'
 import SkyDive from '../components/SkyDive'
 import TeamSlider from '../components/TeamSlider'
 import { EVENT, MARQUEE, SPONSORS, STATS, TEAM, TRACKS } from '../data/event'
@@ -68,25 +68,7 @@ export default function Home() {
         <CircleText className="bigtext-badge" />
       </section>
 
-      <section className="section shake">
-        <div className="shake-copy">
-          <SectionHeading title="Build the pressure" />
-          <ol className="shake-steps">
-            <li>
-              <b>Drag</b> the can left and right, fast, to shake it.
-            </li>
-            <li>
-              Watch the <b>pressure</b> climb.
-            </li>
-            <li>
-              <b>Tap</b> to crack it open. The harder you shook, the bigger the spray.
-            </li>
-          </ol>
-        </div>
-        <Reveal variant="zoom" className="shake-can">
-          <Can width={200} showGauge />
-        </Reveal>
-      </section>
+      <ShakeStage />
 
       <Fridge />
 

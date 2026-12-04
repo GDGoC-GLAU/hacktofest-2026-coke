@@ -30,6 +30,7 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     let dragging = false
     let hovering = false
     let moved = 0
+    let captured = false
     let lastX = 0
     let lastT = 0
     let prev = performance.now()
@@ -60,12 +61,11 @@ export default function TeamSlider({ members }: { members: Member[] }) {
     const down = (e: PointerEvent) => {
       if (e.button !== 0) return
       dragging = true
+      captured = false
       moved = 0
       vel = 0
       lastX = e.clientX
       lastT = performance.now()
-      vp.setPointerCapture(e.pointerId)
-      vp.classList.add('grabbing')
     }
     const move = (e: PointerEvent) => {
       if (!dragging) return
@@ -73,6 +73,12 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       const dx = e.clientX - lastX
       x += dx
       moved += Math.abs(dx)
+      // only take over the pointer once it is clearly a drag, so plain clicks still reach the card's link
+      if (!captured && moved > 6) {
+        captured = true
+        vp.setPointerCapture(e.pointerId)
+        vp.classList.add('grabbing')
+      }
       vel = (dx / Math.max(1, now - lastT)) * 1000
       lastX = e.clientX
       lastT = now
@@ -126,7 +132,17 @@ export default function TeamSlider({ members }: { members: Member[] }) {
       <div className="team-track" ref={track}>
         {Array.from({ length: COPIES }, (_, copy) =>
           members.map((m) => (
-            <figure className="member" key={`${copy}-${m.name}`} aria-hidden={copy > 0 || undefined}>
+            <a
+              className="member"
+              key={`${copy}-${m.name}`}
+              href={m.href}
+              target="_blank"
+              rel="noreferrer"
+              draggable={false}
+              aria-hidden={copy > 0 || undefined}
+              tabIndex={copy > 0 ? -1 : undefined}
+              aria-label={copy > 0 ? undefined : `${m.name}, ${m.role}`}
+            >
               {m.photo ? (
                 <img className="member-photo" src={m.photo} alt="" width={144} height={144} loading="lazy" draggable={false} />
               ) : (
@@ -137,14 +153,10 @@ export default function TeamSlider({ members }: { members: Member[] }) {
                     .join('')}
                 </span>
               )}
-              <figcaption>
-                <b className="member-name">{m.name}</b>
-                <span className="member-role">{m.role}</span>
-              </figcaption>
-              <a className="member-contact" href={m.href} target="_blank" rel="noreferrer" tabIndex={copy > 0 ? -1 : undefined} draggable={false}>
-                {m.href.includes('github.com') ? 'GitHub' : 'LinkedIn'}
-              </a>
-            </figure>
+              <b className="member-name">{m.name}</b>
+              <span className="member-role">{m.role}</span>
+              <span className="member-contact">{m.href.includes('github.com') ? 'GitHub' : 'LinkedIn'}</span>
+            </a>
           )),
         )}
       </div>
