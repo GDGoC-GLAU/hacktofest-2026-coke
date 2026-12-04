@@ -38,8 +38,8 @@ export const THEMES = {
     wordB: '#ffffff',
     ink: '#ffffff',
     accent: '#f40009',
-    soft: '#8d9097',
-    panel: '#c9cbcf',
+    soft: '#9a9a9a',
+    panel: '#d0d0d0',
   },
   classic: {
     base: ['#c40021', '#8a0014'],
