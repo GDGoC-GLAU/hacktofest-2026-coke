@@ -1669,6 +1669,7 @@ section[id] {
   font-stretch: 62%;
   font-weight: 900;
   font-size: 32px;
+  line-height: 1;
 }
 .prize-big-1st li::marker {
   color: var(--white);
