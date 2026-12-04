@@ -43,8 +43,8 @@ export const THEMES = {
     finish: { roughness: 0.5, clearcoat: 0.35 },
   },
   classic: {
-    base: ['#cc0019', '#c4000a'],
-    brush: ['#ff3b3f', '#a00008'],
+    base: ['#c8001a', '#8e000f'],
+    brush: ['#e0303a', '#70000a'],
     band: '#ffffff',
     wordA: '#ffffff',
     wordB: '#ffffff',
