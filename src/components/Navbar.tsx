@@ -77,6 +77,9 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-end">
+          <RegisterButton className="nav-cta" compact>
+            Register
+          </RegisterButton>
           <button
             className="theme-toggle"
             type="button"
@@ -97,9 +100,6 @@ export default function Navbar() {
               </svg>
             )}
           </button>
-          <RegisterButton className="nav-cta" compact>
-            Register
-          </RegisterButton>
         </div>
 
         <button
