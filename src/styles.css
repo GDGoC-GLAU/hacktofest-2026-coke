@@ -473,7 +473,7 @@ h3 {
   font-weight: 600;
   color: var(--muted);
   opacity: 0;
-  animation: rise 0.7s 1s forwards;
+  animation: rise 0.7s 0.9s forwards;
 }
 .tag {
   padding: 4px 10px;
@@ -485,11 +485,21 @@ h3 {
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
-  font-size: clamp(76px, 12.5vw, 196px);
-  line-height: 0.86;
+  font-size: clamp(76px, 17vw, 250px);
+  line-height: 0.82;
   letter-spacing: -0.01em;
   color: var(--ink);
-  white-space: pre;
+  white-space: nowrap;
+}
+/* letters arrive huge and slam down into place, one after another */
+.hl {
+  display: inline-block;
+  opacity: 0;
+  animation: hl-in 0.5s calc(1s + var(--i) * 0.07s) cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+@keyframes hl-in {
+  from { opacity: 0; transform: scale(3); }
+  to { opacity: 1; transform: none; }
 }
 .hero-tag {
   margin: 18px 0 26px;
