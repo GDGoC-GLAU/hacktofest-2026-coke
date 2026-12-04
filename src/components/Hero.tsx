@@ -12,7 +12,7 @@ import SplitText from './SplitText'
 import { usePrefersReducedMotion } from './hooks'
 import { introDone } from './intro'
 
-const CANS: ThemeName[] = ['diet', 'zero', 'classic', 'gold']
+const CANS: ThemeName[] = ['diet', 'zero', 'classic', 'cherry']
 
 /**
  * Two screens tall. A sticky WebGL layer holds four cans: two fly in beside
