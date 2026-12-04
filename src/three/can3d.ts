@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { paintLabel, THEMES, type ThemeName } from './label'
+import { paintLabel, THEMES, type LabelTheme, type ThemeName } from './label'
 
 /*
  * A soda can modelled from scratch: a lathed aluminium shell (domed foot,
@@ -108,6 +108,12 @@ export function createCan(theme: ThemeName = 'diet', scale = 1) {
     clearcoat: 1,
     clearcoatRoughness: 0.08,
   })
+  const finish = (t: ThemeName) => {
+    const f = (THEMES[t] as LabelTheme).finish
+    labelMat.roughness = f?.roughness ?? 0.32
+    labelMat.clearcoat = f?.clearcoat ?? 1
+  }
+  finish(theme)
   const label = new THREE.Mesh(labelGeo, labelMat)
   label.position.y = LABEL_BOTTOM + LABEL_H / 2
   // turn the sleeve so the wordmark and front copy face the camera
@@ -132,6 +138,7 @@ export function createCan(theme: ThemeName = 'diet', scale = 1) {
     group: can,
     setTheme(next: ThemeName) {
       labelMat.map = labelTexture(next)
+      finish(next)
       labelMat.needsUpdate = true
     },
   }
