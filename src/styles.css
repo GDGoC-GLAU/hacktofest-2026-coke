@@ -673,7 +673,6 @@ h3 {
 .gauge-track {
   height: 10px;
   border-radius: 999px;
-  background: var(--white);
 }
 .gauge-fill {
   display: block;
