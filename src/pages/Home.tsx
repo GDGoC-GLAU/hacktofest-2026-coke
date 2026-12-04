@@ -100,11 +100,14 @@ export default function Home() {
       <section className="section final-cta">
         <Reveal variant="zoom">
           <p className="kicker">Don't let it go flat</p>
-          <h2 className="mega">
-            STAY
-            <br />
-            <span className="red-text">FIZZY</span>
-          </h2>
+          <div className="final-mega">
+            <h2 className="mega">
+              STAY
+              <br />
+              <span className="red-text">FIZZY</span>
+            </h2>
+            <CircleText className="final-badge" />
+          </div>
           <p className="lead">Sign-ups open soon. Keep it chilled until then.</p>
           <RegisterButton>Claim your seat</RegisterButton>
         </Reveal>
