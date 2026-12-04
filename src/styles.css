@@ -329,6 +329,12 @@ h3 {
   font-size: 14px !important;
   border-radius: 12px !important;
 }
+/* in the bar, "sign-ups soon" sits quietly as a chip rather than a dashed button */
+.nav-cta.btn-closed {
+  border: 1px solid var(--line);
+  background: var(--glass-2);
+  color: var(--ink);
+}
 .theme-toggle {
   display: grid;
   place-items: center;
