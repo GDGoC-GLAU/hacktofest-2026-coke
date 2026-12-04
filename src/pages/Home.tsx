@@ -82,25 +82,9 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="section">
-        <SectionHeading kicker="The prizes" title="What's in the fridge" />
-        <div className="podium">
-          {[PRIZES[1], PRIZES[0], PRIZES[2]].map((p, i) => (
-            <Reveal key={p.place} delay={i * 120} className={`podium-col podium-${p.place}`}>
-              <div className="prize-card">
-                <span className="prize-place">{p.place}</span>
-                <span className="prize-amt">{p.amount}</span>
-                <span className="prize-rank">{p.rank}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal className="center">
-          <Link to="/prizes" className="btn btn-ghost">
-            See all prizes
-          </Link>
-        </Reveal>
-      </section>
+      <Fridge />
+
+      <SkyDive sentence="Crack it open on 15 Feb" />
 
       <section className="section">
         <SectionHeading kicker="Partners" title="Sponsors" sub="Want your logo on HACKTOPUS? Reach out." />
