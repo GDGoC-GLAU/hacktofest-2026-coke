@@ -1132,6 +1132,121 @@ h3 {
   }
 }
 
+/* prize fridge */
+.fridge {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 100svh;
+  padding: 100px 20px 50px;
+  color: var(--white);
+  text-align: center;
+}
+.fridge-rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmin;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.fridge-rings path {
+  fill: rgba(255, 255, 255, 0.07);
+  transform-origin: 100px 100px;
+}
+.ring-outer {
+  animation: ct-spin 60s linear infinite;
+}
+.ring-inner {
+  animation: ct-spin 40s linear infinite reverse;
+}
+.fridge-head,
+.fridge-row,
+.fridge-text,
+.fridge .btn {
+  position: relative;
+}
+.kicker-light {
+  background: var(--white);
+  color: var(--ink);
+}
+.fridge .section-title {
+  color: var(--white);
+  font-size: clamp(36px, 8.5vw, 84px);
+}
+.fridge-row {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: clamp(8px, 3vw, 40px);
+}
+.fridge-can {
+  width: min(44vh, 58vw, 420px);
+  height: min(44vh, 58vw, 420px);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.fridge-can:active {
+  cursor: grabbing;
+}
+.fridge-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 5vw, 72px);
+  height: clamp(48px, 5vw, 72px);
+  padding: 0;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  cursor: pointer;
+}
+.fridge-arrow:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+.fridge-arrow svg {
+  width: 45%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fridge-text p {
+  margin: 0;
+}
+.fridge-rank {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fridge-amt {
+  margin-top: 6px !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.fridge-perks {
+  margin-top: 4px !important;
+  opacity: 0.8;
+}
+.btn-light {
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+.btn-light:hover {
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+
 }
 
 /* ---------- inner pages ---------- */
