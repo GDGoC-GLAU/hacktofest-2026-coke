@@ -50,8 +50,8 @@ export const THEMES = {
     wordB: '#ffffff',
     ink: '#ffffff',
     accent: '#ffffff',
-    soft: '#f3c7cf',
-    panel: '#f6f1ea',
+    soft: '#ffd0d2',
+    panel: '#ffffff',
   },
   gold: {
     base: ['#e6c47c', '#a87e36'],
