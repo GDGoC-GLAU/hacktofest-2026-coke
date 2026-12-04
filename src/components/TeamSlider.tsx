@@ -1,0 +1,153 @@
+import { useEffect, useRef } from 'react'
+import { usePrefersReducedMotion } from './hooks'
+
+export interface Member {
+  name: string
+  role: string
+  href: string
+  photo?: string
+}
+
+const COPIES = 3
+
+/**
+ * A row of tall cards that drifts sideways on a loop. Grab it to fling it
+ * either way; it carries on with a bit of momentum, then settles back into
+ * the slow drift.
+ */
+export default function TeamSlider({ members }: { members: Member[] }) {
+  const viewport = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    const vp = viewport.current
+    const tr = track.current
+    if (!vp || !tr) return
+
+    let x = 0
+    let vel = 0
+    let dragging = false
+    let hovering = false
+    let moved = 0
+    let lastX = 0
+    let lastT = 0
+    let prev = performance.now()
+    let raf = 0
+    const drift = reduced ? 0 : -28 // px per second
+    const setWidth = () => tr.scrollWidth / COPIES
+
+    const wrap = () => {
+      const w = setWidth()
+      if (!w) return
+      x = (((x % w) - w) % w) // keep x in (-w, 0]
+    }
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - prev) / 1000)
+      prev = now
+      if (!dragging) {
+        x += vel * dt
+        vel *= Math.pow(0.04, dt) // fling decays over about a second
+        if (!hovering && Math.abs(vel) < 40) x += drift * dt
+      }
+      wrap()
+      tr.style.transform = `translate3d(${x}px,0,0)`
+      raf = requestAnimationFrame(frame)
+    }
+    raf = requestAnimationFrame(frame)
+
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return
+      dragging = true
+      moved = 0
+      vel = 0
+      lastX = e.clientX
+      lastT = performance.now()
+      vp.setPointerCapture(e.pointerId)
+      vp.classList.add('grabbing')
+    }
+    const move = (e: PointerEvent) => {
+      if (!dragging) return
+      const now = performance.now()
+      const dx = e.clientX - lastX
+      x += dx
+      moved += Math.abs(dx)
+      vel = (dx / Math.max(1, now - lastT)) * 1000
+      lastX = e.clientX
+      lastT = now
+    }
+    const up = () => {
+      if (!dragging) return
+      dragging = false
+      vp.classList.remove('grabbing')
+      if (performance.now() - lastT > 80) vel = 0
+    }
+    // a drag shouldn't count as a click on the contact link underneath
+    const click = (e: MouseEvent) => {
+      if (moved > 6) {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+    }
+    const enter = () => (hovering = true)
+    const leave = () => (hovering = false)
+    // keyboard users: bring the focused card into view
+    const focus = (e: FocusEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.member')
+      if (!card) return
+      vel = 0
+      x = -card.offsetLeft + vp.clientWidth / 2 - card.offsetWidth / 2
+    }
+
+    vp.addEventListener('pointerdown', down)
+    vp.addEventListener('pointermove', move)
+    vp.addEventListener('pointerup', up)
+    vp.addEventListener('pointercancel', up)
+    vp.addEventListener('click', click, true)
+    vp.addEventListener('pointerenter', enter)
+    vp.addEventListener('pointerleave', leave)
+    vp.addEventListener('focusin', focus)
+    return () => {
+      cancelAnimationFrame(raf)
+      vp.removeEventListener('pointerdown', down)
+      vp.removeEventListener('pointermove', move)
+      vp.removeEventListener('pointerup', up)
+      vp.removeEventListener('pointercancel', up)
+      vp.removeEventListener('click', click, true)
+      vp.removeEventListener('pointerenter', enter)
+      vp.removeEventListener('pointerleave', leave)
+      vp.removeEventListener('focusin', focus)
+    }
+  }, [reduced, members])
+
+  return (
+    <div className="team-slider" ref={viewport}>
+      <div className="team-track" ref={track}>
+        {Array.from({ length: COPIES }, (_, copy) =>
+          members.map((m) => (
+            <figure className="member" key={`${copy}-${m.name}`} aria-hidden={copy > 0 || undefined}>
+              {m.photo ? (
+                <img className="member-photo" src={m.photo} alt="" width={144} height={144} loading="lazy" draggable={false} />
+              ) : (
+                <span className="member-photo member-initials" aria-hidden="true">
+                  {m.name
+                    .split(' ')
+                    .map((w) => w[0])
+                    .join('')}
+                </span>
+              )}
+              <figcaption>
+                <b className="member-name">{m.name}</b>
+                <span className="member-role">{m.role}</span>
+              </figcaption>
+              <a className="member-contact" href={m.href} target="_blank" rel="noreferrer" tabIndex={copy > 0 ? -1 : undefined} draggable={false}>
+                {m.href.includes('github.com') ? 'GitHub' : 'LinkedIn'}
+              </a>
+            </figure>
+          )),
+        )}
+      </div>
+    </div>
+  )
+}

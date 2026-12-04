@@ -8,7 +8,6 @@ import { usePrefersReducedMotion } from './hooks'
 export interface Step {
   title: string
   detail: string
-  tags?: string[]
 }
 
 const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold', 'cherry']
@@ -93,13 +92,6 @@ export default function AltSteps({ steps, numbered = false, label }: { steps: St
             {numbered && <span className="alt-num">{String(i + 1).padStart(2, '0')}</span>}
             <h2 className="section-title">{s.title}</h2>
             <p className="lead">{s.detail}</p>
-            {s.tags && (
-              <ul className="track-ideas">
-                {s.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            )}
           </div>
         </div>
       ))}

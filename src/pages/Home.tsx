@@ -10,6 +10,7 @@ import RegisterButton from '../components/RegisterButton'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import SkyDive from '../components/SkyDive'
+import TeamSlider from '../components/TeamSlider'
 import { EVENT, MARQUEE, SPONSORS, STATS, TEAM, TRACKS } from '../data/event'
 import { ScrollTrigger } from '../three/gsap'
 
@@ -52,7 +53,7 @@ export default function Home() {
       <section className="section tracks-head">
         <SectionHeading title="Five tracks" sub="One can per track. Pick your flavour." />
       </section>
-      <AltSteps steps={TRACKS.map((t) => ({ title: t.name, detail: t.detail, tags: t.ideas }))} numbered label="Tracks" />
+      <AltSteps steps={TRACKS.map((t) => ({ title: t.name, detail: t.detail }))} numbered label="Tracks" />
 
       <section className="bigtext" aria-label="Code that keeps you awake">
         <h2 className="bigtext-h">
@@ -115,26 +116,7 @@ export default function Home() {
 
       <section className="section">
         <SectionHeading title="Who's pouring" sub={`Organised by ${EVENT.organizer}.`} />
-        <div className="team-grid">
-          {TEAM.map((m, i) => (
-            <Reveal key={m.name} delay={i * 50} className="team-card">
-              <a href={m.href} target="_blank" rel="noreferrer">
-                {m.photo ? (
-                  <img className="team-photo" src={m.photo} alt="" width={72} height={72} loading="lazy" />
-                ) : (
-                  <span className="team-photo team-initials" aria-hidden="true">
-                    {m.name
-                      .split(' ')
-                      .map((w) => w[0])
-                      .join('')}
-                  </span>
-                )}
-                <b>{m.name}</b>
-                <span>{m.role}</span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+        <TeamSlider members={TEAM} />
       </section>
 
       <section className="section final-cta">

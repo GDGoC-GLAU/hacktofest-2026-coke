@@ -50,27 +50,22 @@ export const TRACKS = [
   {
     name: 'AI / ML',
     detail: 'Systems that learn, adapt and evolve: autonomous agents, generative AI, computer vision, LLMs, healthcare AI and recommendation systems.',
-    ideas: ['AI assistants', 'Healthcare diagnostics', 'Smart education', 'Generative AI tools', 'AI for accessibility', 'Autonomous workflows'],
   },
   {
     name: 'Web3',
     detail: 'Decentralised apps, DAOs, DeFi, NFT ecosystems and blockchain infrastructure built for transparency, security and freedom.',
-    ideas: ['Decentralised finance', 'DAO governance', 'Smart contracts', 'Digital identity', 'Token ecosystems', 'Blockchain for social good'],
   },
   {
     name: 'Cybersecurity',
     detail: 'Secure systems that protect data, infrastructure and trust: ethical hacking, privacy, authentication, threat detection and cyber defence.',
-    ideas: ['Threat detection', 'Secure authentication', 'Privacy tools', 'Anti-phishing', 'Cyber awareness', 'Network defence'],
   },
   {
     name: 'Sustainability',
     detail: 'Solutions for climate change, clean energy, agriculture, waste management, smart cities and sustainable living.',
-    ideas: ['Smart energy', 'Climate tech', 'Waste reduction', 'Sustainable agriculture', 'Green mobility', 'Water conservation'],
   },
   {
     name: 'Open Innovation',
     detail: "For ideas that don't fit a category. Solve a real problem with creativity, experiments and a little disruption.",
-    ideas: ['Social impact', 'Productivity tools', 'Education tech', 'Creator economy', 'Future internet', 'Experimental tech'],
   },
 ]
 
