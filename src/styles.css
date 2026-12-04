@@ -360,9 +360,9 @@ h3 {
   display: none;
   justify-self: end;
   position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--white);
   cursor: pointer;
@@ -374,10 +374,10 @@ h3 {
   height: 2px;
   background: var(--ink);
 }
-.burger span:nth-child(1) { top: 16px; }
-.burger span:nth-child(2) { top: 24px; }
-.nav-open .burger span:nth-child(1) { top: 20px; transform: rotate(45deg); }
-.nav-open .burger span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
+.burger span:nth-child(1) { top: 17px; }
+.burger span:nth-child(2) { top: 25px; }
+.nav-open .burger span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-open .burger span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
 .nav-mobile {
   pointer-events: auto;
   display: grid;
