@@ -672,7 +672,6 @@ h3 {
 }
 .gauge {
   display: grid;
-  gap: 6px;
 }
 .gauge-label {
   font-size: 13px;
