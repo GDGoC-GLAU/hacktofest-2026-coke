@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from './hooks'
 
 // richest room for 1st, cooling off down the podium
 const SHELF: { theme: ThemeName; color: string; glow: string }[] = [
-  { theme: 'white', color: '#b8001f', glow: 'rgba(255, 210, 110, 0.4)' },
+  { theme: 'white', color: '#b8001f', glow: 'rgba(255, 236, 214, 0.38)' },
   { theme: 'diet', color: '#2a2d31', glow: 'rgba(255, 255, 255, 0.24)' },
   { theme: 'zero', color: '#4a4f56', glow: 'rgba(255, 255, 255, 0.14)' },
 ]
