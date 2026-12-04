@@ -55,7 +55,9 @@ function puffTexture(seed: number) {
       }
       // fade to nothing at the rim, with the noise biting into the edge
       const edge = 1 - r + (f - 0.45) * 0.55
-      const a = Math.max(0, Math.min(1, edge * 4.2))
+      // ...but always inside a round mask, so a lump never reaches the square's edge
+      const mask = Math.max(0, Math.min(1, (0.97 - r) / 0.3))
+      const a = Math.max(0, Math.min(1, edge * 4.2)) * mask
       // shading: top lit, underside a cool grey, darker in the noise's hollows
       const shade = 1 - 0.13 * Math.max(0, Math.min(1, (w + 0.2) / 1.1)) - (0.5 - f) * 0.05
       const k = (y * S + x) * 4
