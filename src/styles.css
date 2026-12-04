@@ -1157,7 +1157,7 @@ section[id] {
   margin-bottom: 22px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--photo);
+  background: #26292e;
   pointer-events: none;
 }
 .member-initials {
