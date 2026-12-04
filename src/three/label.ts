@@ -17,7 +17,7 @@ export interface LabelTheme {
   finish?: { roughness: number; clearcoat: number }
 }
 
-/** Colourways: pearl silver, matte black, deep crimson, champagne gold and cherry wine. */
+/** Colourways, after the Coke family: classic red, diet silver, zero black, cherry and the white holiday can. */
 export const THEMES = {
   diet: {
     base: ['#e6e8eb', '#b9bdc3'],
