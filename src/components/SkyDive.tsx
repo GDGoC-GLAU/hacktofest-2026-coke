@@ -55,9 +55,9 @@ function puffTexture(seed: number) {
       }
       // fade to nothing at the rim, with the noise biting into the edge
       const edge = 1 - r + (f - 0.45) * 0.55
-      const a = Math.max(0, Math.min(1, edge * 2.6))
+      const a = Math.max(0, Math.min(1, edge * 4.2))
       // shading: top lit, underside a cool grey, darker in the noise's hollows
-      const shade = 1 - 0.22 * Math.max(0, Math.min(1, (w + 0.2) / 1.1)) - (0.5 - f) * 0.12
+      const shade = 1 - 0.13 * Math.max(0, Math.min(1, (w + 0.2) / 1.1)) - (0.5 - f) * 0.05
       const k = (y * S + x) * 4
       img.data[k] = img.data[k + 1] = img.data[k + 2] = Math.round(255 * Math.max(0, Math.min(1, shade)))
       img.data[k + 3] = Math.round(255 * a * a * (3 - 2 * a))
@@ -171,7 +171,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     const tex = [1, 2, 3, 4].map(puffTexture)
     // daylight: bright tops, blue-grey bellies; at night the same clouds, moonlit
     const tint = new THREE.Color(dark ? '#8d99a8' : '#ffffff')
-    const under = new THREE.Color(dark ? '#2b3644' : '#b9c8d6')
+    const under = new THREE.Color(dark ? '#3a4656' : '#dce6ef')
     const clouds = new THREE.Group()
     const c1 = cloud(tex, tint, under)
     const c2 = cloud(tex, tint, under)
