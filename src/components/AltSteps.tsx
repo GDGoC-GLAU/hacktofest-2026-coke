@@ -8,17 +8,18 @@ import { usePrefersReducedMotion } from './hooks'
 export interface Step {
   title: string
   detail: string
+  tags?: string[]
 }
 
-const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold']
-const COLORS = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf']
+const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold', 'cherry']
+const COLORS = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf', '#f6e1e8']
 
 /**
  * One screen per step, text alternating sides. A single can stays pinned in
  * view and swings across to whichever side is empty, changing its label and
  * the section colour as each step arrives.
  */
-export default function AltSteps({ steps }: { steps: Step[] }) {
+export default function AltSteps({ steps, numbered = false, label }: { steps: Step[]; numbered?: boolean; label?: string }) {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const reduced = usePrefersReducedMotion()
@@ -78,7 +79,7 @@ export default function AltSteps({ steps }: { steps: Step[] }) {
   }, [steps, reduced])
 
   return (
-    <section className="alt" ref={sectionRef} style={{ backgroundColor: COLORS[0] }}>
+    <section className="alt" ref={sectionRef} style={{ backgroundColor: COLORS[0] }} aria-label={label}>
       {hasWebGL && (
         <div className="stage-wrap" aria-hidden="true">
           <div className="alt-stage">
@@ -89,11 +90,16 @@ export default function AltSteps({ steps }: { steps: Step[] }) {
       {steps.map((s, i) => (
         <div className={`alt-row ${i % 2 ? 'alt-right' : 'alt-left'}`} key={s.title}>
           <div className="alt-card">
-            <p className="kicker">
-              Step {String(i + 1).padStart(2, '0')} of {String(steps.length).padStart(2, '0')}
-            </p>
+            {numbered && <span className="alt-num">{String(i + 1).padStart(2, '0')}</span>}
             <h2 className="section-title">{s.title}</h2>
             <p className="lead">{s.detail}</p>
+            {s.tags && (
+              <ul className="track-ideas">
+                {s.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       ))}
