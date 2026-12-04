@@ -444,14 +444,6 @@ export default function Can({ width = 200, onPressure, onCrack }: Props) {
           PSSST
         </span>
       )}
-      {showGauge && (
-        <div className="gauge" aria-hidden="true">
-          <span className="gauge-label">Pressure</span>
-          <span className="gauge-track">
-            <span className="gauge-fill" ref={gaugeRef} />
-          </span>
-        </div>
-      )}
     </div>
   )
 }
