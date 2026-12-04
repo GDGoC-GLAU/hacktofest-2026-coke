@@ -1672,6 +1672,9 @@ section[id] {
   line-height: 1;
   text-transform: uppercase;
 }
+.prize-amt {
+  margin-top: 10px;
+}
 .prize-big-1st li::marker {
   color: var(--white);
 }
