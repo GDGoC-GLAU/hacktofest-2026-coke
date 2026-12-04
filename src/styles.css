@@ -849,7 +849,6 @@ section[id] {
   font-weight: 900;
   font-size: 64px;
   line-height: 1;
-  color: var(--red);
 }
 .step h3 {
   margin: 12px 0 6px;
