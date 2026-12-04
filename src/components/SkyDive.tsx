@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { createCan, createStage, float, hasWebGL } from '../three/can3d'
 import { gsap, SCRUB } from '../three/gsap'
 import { usePrefersReducedMotion } from './hooks'
+import { useTheme } from './theme'
 
 const ANGLE = (75 * Math.PI) / 180
 const xy = (d: number) => ({ x: d * Math.cos(ANGLE), y: -d * Math.sin(ANGLE) })
@@ -77,6 +78,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const reduced = usePrefersReducedMotion()
+  const dark = useTheme() === 'dark'
 
   useEffect(() => {
     const section = sectionRef.current
@@ -132,7 +134,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     const ctx = gsap.context(() => {
       gsap
         .timeline({ scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: SCRUB } })
-        .to(section, { backgroundColor: '#cfe2ec', duration: 0.1 })
+        .to(section, { backgroundColor: dark ? '#0d1a26' : '#cfe2ec', duration: 0.1 })
         .to(clouds.position, { z: 0, duration: 0.3 }, 0)
         .to(holder.position, { x: 0, y: 0, duration: 0.3, ease: 'back.out(1.7)' })
         .to(
@@ -166,7 +168,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
       stop()
       tex.dispose()
     }
-  }, [sentence, reduced])
+  }, [sentence, reduced, dark])
 
   if (!hasWebGL) {
     return (

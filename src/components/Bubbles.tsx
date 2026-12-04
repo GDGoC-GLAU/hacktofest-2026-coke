@@ -109,36 +109,40 @@ export default function Bubbles() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('fizz', onFizz)
 
-    // every bubble is the same picture at a different size: draw it once, then stamp it
-    const sprite = document.createElement('canvas')
-    {
+    // every bubble is the same picture at a different size: draw it once, then stamp it.
+    // On the dark theme the shadowed rim turns pale, or the bubbles read as specks of dirt.
+    const paint = (dark: boolean) => {
       const S = 64
       const r = S / 2 - 2
+      const c = S / 2
+      const sprite = document.createElement('canvas')
       sprite.width = sprite.height = S
       const g = sprite.getContext('2d')!
-      const c = S / 2
-      g.globalAlpha = 0.55
+      g.globalAlpha = dark ? 0.2 : 0.55
       g.fillStyle = 'rgba(255,255,255,0.35)'
       g.beginPath()
       g.arc(c, c, r, 0, Math.PI * 2)
       g.fill()
       g.lineWidth = r * 0.12
-      g.globalAlpha = 0.5
-      g.strokeStyle = '#7b828b'
+      g.globalAlpha = dark ? 0.35 : 0.5
+      g.strokeStyle = dark ? '#c3c8ce' : '#7b828b'
       g.beginPath()
       g.arc(c, c, r, -0.2, Math.PI * 0.9)
       g.stroke()
-      g.globalAlpha = 0.9
+      g.globalAlpha = dark ? 0.7 : 0.9
       g.strokeStyle = '#ffffff'
       g.beginPath()
       g.arc(c, c, r, Math.PI, Math.PI * 1.75)
       g.stroke()
-      g.globalAlpha = 0.95
+      g.globalAlpha = dark ? 0.8 : 0.95
       g.fillStyle = '#ffffff'
       g.beginPath()
       g.arc(c - r * 0.38, c - r * 0.38, r * 0.2, 0, Math.PI * 2)
       g.fill()
+      return sprite
     }
+    const sprites = { light: paint(false), dark: paint(true) }
+    let sprite = sprites.light
     const drawBubble = (b: Bubble) => {
       const d = b.r * 2 * (32 / 30)
       ctx.drawImage(sprite, b.x - d / 2, b.y - d / 2, d, d)
@@ -154,6 +158,7 @@ export default function Bubbles() {
       scrollBoost *= Math.pow(0.95, dt)
       ctx.clearRect(0, 0, w, h)
       ctx.globalAlpha = 1
+      sprite = document.documentElement.dataset.theme === 'dark' ? sprites.dark : sprites.light
 
       const holding = pointer.down && now - pointer.downAt > 120
       const charge = holding ? Math.min(1, (now - pointer.downAt - 120) / 1500) : 0

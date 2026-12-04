@@ -4,6 +4,7 @@ import { createCan, createStage, float, hasWebGL } from '../three/can3d'
 import { gsap } from '../three/gsap'
 import type { ThemeName } from '../three/label'
 import { usePrefersReducedMotion } from './hooks'
+import { useTheme } from './theme'
 
 export interface Step {
   title: string
@@ -11,7 +12,9 @@ export interface Step {
 }
 
 const THEMES: ThemeName[] = ['diet', 'zero', 'classic', 'gold', 'cherry']
-const COLORS = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf', '#f6e1e8']
+const LIGHT = ['#eef0f2', '#fbe3e7', '#e2e5e9', '#f5eedf', '#f6e1e8']
+// the same five tints, as deep tones
+const DARK = ['#16191c', '#2a1218', '#1b1e22', '#221d14', '#26141b']
 
 /**
  * One screen per step, text alternating sides. A single can stays pinned in
@@ -23,6 +26,7 @@ export default function AltSteps({ steps, numbered = false, label }: { steps: St
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const backRef = useRef<HTMLDivElement>(null)
   const reduced = usePrefersReducedMotion()
+  const COLORS = useTheme() === 'dark' ? DARK : LIGHT
 
   useEffect(() => {
     const section = sectionRef.current
@@ -77,7 +81,7 @@ export default function AltSteps({ steps, numbered = false, label }: { steps: St
       ctx.revert()
       stop()
     }
-  }, [steps, reduced])
+  }, [steps, reduced, COLORS])
 
   return (
     <section className="alt" ref={sectionRef} style={{ backgroundColor: COLORS[0] }} aria-label={label}>
