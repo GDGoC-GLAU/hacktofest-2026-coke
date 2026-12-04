@@ -1668,6 +1668,7 @@ section[id] {
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
+  font-size: 32px;
 }
 .prize-big-1st li::marker {
   color: var(--white);
