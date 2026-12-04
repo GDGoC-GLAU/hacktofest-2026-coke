@@ -1,5 +1,5 @@
 /** A round badge with its text running around the edge, turning slowly. */
-export default function CircleText({ text = '48 HOURS · ZERO SUGAR · FULL STACK · ', className = '' }: { text?: string; className?: string }) {
+export default function CircleText({ text = '36 HOURS · ZERO SUGAR · FULL STACK · ', className = '' }: { text?: string; className?: string }) {
   const r = 76
   const len = 2 * Math.PI * r
   return (
@@ -14,7 +14,7 @@ export default function CircleText({ text = '48 HOURS · ZERO SUGAR · FULL STAC
         </text>
       </g>
       <text x="100" y="112" textAnchor="middle" className="ct-num">
-        48
+        36
       </text>
       <text x="100" y="134" textAnchor="middle" className="ct-sub">
         HRS

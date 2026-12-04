@@ -144,14 +144,13 @@ export default function Hero() {
 
       <div className="hero3d-side">
         <div className="hero3d-copy">
-          <p className="kicker">The formula</p>
           <h2 className="section-title hero3d-heading">
-            <SplitText text="48 hours." /> <SplitText text="Ice cold." start={9} />
+            <SplitText text="36 hours." /> <SplitText text="Ice cold." start={9} />
             <br />
             <SplitText className="red-text" text="Totally carbonated." start={17} />
           </h2>
           <p className="lead">
-            From noon on 14 October to noon on the 16th, 600+ developers, designers and AI builders take over GLA University.
+            From 8 AM on 15 February to 8 PM on the 16th, 600+ developers, designers and AI builders take over GLA University.
             Grab a team of up to four, pick a track and ship something crisp before the fizz runs out.
           </p>
           <p className="muted">

@@ -15,7 +15,7 @@ export interface LabelTheme {
   panel: string
 }
 
-/** Colourways: the silver original, a black one, a red one and a gold one. */
+/** Colourways: the silver original, black, red, gold and cherry. */
 export const THEMES = {
   diet: {
     base: ['#eceef1', '#dcdfe3'],
@@ -60,6 +60,17 @@ export const THEMES = {
     accent: '#7a1020',
     soft: '#4b3a14',
     panel: '#2b2108',
+  },
+  cherry: {
+    base: ['#5c0a26', '#3a0516'],
+    brush: ['#8e1a45', '#22020c'],
+    band: '#ff4d7a',
+    wordA: '#ff4d7a',
+    wordB: '#ffffff',
+    ink: '#ffffff',
+    accent: '#ff8fab',
+    soft: '#f2bccb',
+    panel: '#ffe3ea',
   },
 } satisfies Record<string, LabelTheme>
 
@@ -142,8 +153,8 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
     text('STACK', left, h * 0.54, h * 0.085, theme.accent)
     g.fillStyle = theme.ink
     g.fillRect(left, h * 0.575, w * 0.09, 2)
-    text('14–16 · 10 · 2026', left, h * 0.62, h * 0.032, theme.soft, 700, 'Inter')
-    text('48 HOURS', left, h * 0.665, h * 0.032, theme.soft, 800, 'Inter')
+    text('15–16 · 02 · 2027', left, h * 0.62, h * 0.032, theme.soft, 700, 'Inter')
+    text('36 HOURS', left, h * 0.665, h * 0.032, theme.soft, 800, 'Inter')
 
     // back panel: a "nutrition" box and the organisers
     const bx = w * 0.66
@@ -159,7 +170,7 @@ export function paintLabel(w: number, h: number, scale: number, theme: LabelThem
       ['Ideas', '100%'],
       ['Caffeine', 'yes'],
       ['Sleep', '0 h'],
-      ['Hours', '48'],
+      ['Hours', '36'],
       ['Bugs', 'some'],
     ].forEach(([k, v], i) => {
       const y = h * 0.305 + i * h * 0.045

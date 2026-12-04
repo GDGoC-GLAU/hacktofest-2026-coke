@@ -5,7 +5,7 @@ import { PRIZES, SPECIAL_PRIZES } from '../data/event'
 export default function Prizes() {
   return (
     <>
-      <PageHero kicker="Prizes" title="What's in the Fridge" sub="Ice-cold rewards for the teams that ship." />
+      <PageHero title="What's in the Fridge" sub="Ice-cold rewards for the teams that ship." />
       <section className="section">
         <div className="prize-grid">
           {PRIZES.map((p, i) => (
@@ -32,7 +32,7 @@ export default function Prizes() {
             </Reveal>
           ))}
         </div>
-        <p className="fine center">₹80,000+ in total. Everyone who completes the 48 hours gets an official GDG certificate.</p>
+        <p className="fine center">A ₹50,000 prize pool. Everyone who completes the 36 hours gets an official GDG certificate.</p>
       </section>
     </>
   )
