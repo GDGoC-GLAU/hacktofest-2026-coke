@@ -115,7 +115,7 @@ export default function Fridge() {
   const prize = PRIZES[idx]
 
   return (
-    <section className="fridge" ref={bgRef} style={{ backgroundColor: SHELF[0].color }} aria-roledescription="carousel" aria-label="Prizes">
+    <section className="fridge" ref={bgRef} style={{ backgroundColor: SHELF[0].color, '--glow': SHELF[0].glow } as CSSProperties} aria-roledescription="carousel" aria-label="Prizes">
       <div className="fridge-info">
         <h2 className="section-title">What's in the fridge</h2>
         <div className="fridge-tabs" role="tablist" aria-label="Prize">
