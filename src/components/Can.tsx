@@ -12,7 +12,6 @@ interface Drop {
 
 interface Props {
   width?: number
-  showGauge?: boolean
   /** called every frame with the pressure, 0..1 */
   onPressure?: (p: number) => void
   /** called when the can is cracked, with the mouth's screen position and the pressure released */
