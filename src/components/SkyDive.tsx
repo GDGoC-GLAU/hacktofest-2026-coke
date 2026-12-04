@@ -69,23 +69,45 @@ function puffTexture(seed: number) {
   return t
 }
 
-function cloud(tex: THREE.Texture) {
+/**
+ * A cumulus: a wide, flat, slightly darker base with cauliflower billows
+ * heaped on top, thinning towards the crown.
+ */
+function cloud(tex: THREE.Texture[], tint: THREE.Color, under: THREE.Color) {
   const g = new THREE.Group()
-  // a handful of billows, each a tight bunch of puffs, shaded darker underneath
-  for (let b = 0; b < 6; b++) {
-    const cx = (Math.random() - 0.5) * 9
-    const cy = (Math.random() - 0.5) * 9
-    const cz = (Math.random() - 0.5) * 2
-    for (let i = 0; i < 9; i++) {
-      const low = Math.random()
-      const m = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, color: new THREE.Color().setHSL(0.57, 0.25, 0.86 + (1 - low) * 0.14) }),
-      )
-      const s = 0.9 + Math.random() * 1.4
-      m.scale.set(s * 1.3, s, 1)
-      m.position.set(cx + (Math.random() - 0.5) * 2.4, cy + (low - 0.5) * 1, cz + Math.random() * 0.3)
-      g.add(m)
-    }
+  const sprite = (x: number, y: number, z: number, s: number, low: number, opacity = 1) => {
+    const m = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: tex[(Math.random() * tex.length) | 0],
+        transparent: true,
+        depthWrite: false,
+        opacity,
+        rotation: Math.random() * Math.PI * 2,
+        color: under.clone().lerp(tint, 1 - low),
+      }),
+    )
+    m.scale.set(s * (1.05 + Math.random() * 0.25), s, 1)
+    m.position.set(x, y, z)
+    g.add(m)
+  }
+  const width = 7 + Math.random() * 3
+  // base: a row of broad, flattened puffs
+  for (let i = 0; i < 12; i++) {
+    const x = (i / 11 - 0.5) * width + (Math.random() - 0.5) * 0.6
+    sprite(x, -1.6 + (Math.random() - 0.5) * 0.3, Math.random() * 0.4, 2.2 + Math.random() * 0.8, 1)
+  }
+  // billows: heaped higher in the middle, smaller towards the top
+  for (let i = 0; i < 30; i++) {
+    const x = (Math.random() - 0.5) * width * 0.8
+    const hump = 1 - Math.abs(x) / (width * 0.45)
+    const y = -1.2 + Math.random() * 3.4 * Math.max(0.2, hump)
+    const low = Math.max(0, Math.min(1, 1 - (y + 1.6) / 3.6))
+    sprite(x, y, 0.2 + Math.random() * 0.8, 1.2 + (1 - low) * 0.2 + Math.random() * 1.1 * (0.5 + low), low)
+  }
+  // a couple of thin wisps trailing off the sides
+  for (let i = 0; i < 4; i++) {
+    const side = i % 2 ? 1 : -1
+    sprite(side * (width * 0.55 + Math.random() * 1.5), -1.2 + Math.random(), -0.3, 1.6 + Math.random(), 0.5, 0.45)
   }
   return g
 }
@@ -146,10 +168,13 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     holder.add(glow)
     holder.position.set(xy(-4).x, xy(-4).y, 0)
 
-    const tex = puffTexture(1)
+    const tex = [1, 2, 3, 4].map(puffTexture)
+    // daylight: bright tops, blue-grey bellies; at night the same clouds, moonlit
+    const tint = new THREE.Color(dark ? '#8d99a8' : '#ffffff')
+    const under = new THREE.Color(dark ? '#2b3644' : '#b9c8d6')
     const clouds = new THREE.Group()
-    const c1 = cloud(tex)
-    const c2 = cloud(tex)
+    const c1 = cloud(tex, tint, under)
+    const c2 = cloud(tex, tint, under)
     clouds.add(c1, c2)
     clouds.position.z = 10
     stage.scene.add(clouds)
@@ -210,7 +235,7 @@ export default function SkyDive({ sentence }: { sentence: string }) {
     return () => {
       ctx.revert()
       stop()
-      tex.dispose()
+      tex.forEach((t) => t.dispose())
     }
   }, [sentence, reduced, dark])
 
