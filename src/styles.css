@@ -842,9 +842,6 @@ section[id] {
 .step:last-child {
   border-right: 0;
 }
-.step-n {
-  display: block;
-}
 .step h3 {
   margin: 12px 0 6px;
   font-family: var(--display);
