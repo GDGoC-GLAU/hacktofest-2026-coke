@@ -136,12 +136,22 @@ h3 {
   justify-items: center;
   background: var(--red);
   color: var(--snow);
-  will-change: transform;
+  will-change: opacity;
 }
-/* leaving: the whole lid slides up and off, on the GPU */
+/* leaving: the mark and words lift away first, then the red simply fades off the page */
 .loader-out {
-  transform: translateY(-100%);
-  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease-out 0.2s;
+}
+.loader-out .ld-mark,
+.loader-out .ld-word,
+.loader-out .ld-sub {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
 }
 .ld-mark {
   width: clamp(110px, 13vw, 150px);
