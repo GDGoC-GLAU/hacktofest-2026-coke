@@ -35,7 +35,7 @@ const setIntro = (v: string | null) => {
 /**
  * The intro: the screen is the can's lid. Once the page has really loaded
  * (fonts and all), the tab presses down, lifts towards you on its rivet, the
- * can cracks with a puff of fizz, and the lid slides away.
+ * can cracks with a puff of fizz, and the lid fades off the page.
  *
  * Everything that moves is a transform or opacity on its own layer, so the
  * graphics card animates it even while the page is still busy underneath;
@@ -69,7 +69,7 @@ export default function Loader() {
           setIntro('crack')
           setPhase('crack')
           timers.push(window.setTimeout(() => (setIntro('out'), setPhase('out')), 1000))
-          timers.push(window.setTimeout(() => (setPhase('gone'), setIntro(null)), 2000))
+          timers.push(window.setTimeout(() => (setPhase('gone'), setIntro(null)), 1700))
         })
       })
     return () => {
