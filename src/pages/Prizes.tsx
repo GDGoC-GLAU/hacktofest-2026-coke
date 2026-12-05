@@ -32,7 +32,7 @@ export default function Prizes() {
             </Reveal>
           ))}
         </div>
-        <p className="fine center">A prize pool of ₹2,00,000 and up. Everyone who completes the 36 hours gets an official GDG certificate.</p>
+        <p className="fine center">A ₹50,000 prize pool. Everyone who completes the 36 hours gets an official GDG certificate.</p>
       </section>
     </>
   )

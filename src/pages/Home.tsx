@@ -21,7 +21,7 @@ const STEPS = [
   { title: 'Register', detail: 'Sign up on Devfolio once registration opens. Go solo or bring a team of up to 4. Only 600 seats.' },
   { title: 'Arrive', detail: 'Check in at GLA University on the morning of 15 February with your Devfolio confirmation. Grab your pass, find your table.' },
   { title: 'Build for 36 hours', detail: 'Pick one of five tracks, any stack. Mentors through the night, meals covered, sleep on campus.' },
-  { title: 'Pitch', detail: 'Demo to the judges on 16 February and take home a share of the ₹2,00,000+ prize pool.' },
+  { title: 'Pitch', detail: 'Demo to the judges on 16 February and take home a share of the ₹50,000 prize pool.' },
 ]
 
 export default function Home() {
@@ -59,8 +59,6 @@ export default function Home() {
         </div>
       </section>
 
-      <SkyDive sentence="Crack it open on 15 Feb" />
-
       <StepsRoll steps={STEPS} title="How it works" />
 
       <section className="section tracks-head" id="tracks">
@@ -73,6 +71,8 @@ export default function Home() {
       <ShakeStage />
 
       <Fridge />
+
+      <SkyDive sentence="Crack it open on 15 Feb" />
 
       <section className="section" id="sponsors">
         <SectionHeading title="Sponsors" sub="Want your brand in front of 600+ builders? Reach out." />

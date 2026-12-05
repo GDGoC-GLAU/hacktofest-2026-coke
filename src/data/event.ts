@@ -42,7 +42,7 @@ export const CONTACTS = [
 export const STATS = [
   { value: 36, suffix: ' hrs', label: 'of non-stop building' },
   { value: 600, suffix: '+', label: 'hackers' },
-  { value: 2, prefix: '₹', suffix: 'L+', label: 'prize pool' },
+  { value: 50, prefix: '₹', suffix: 'K', label: 'prize pool' },
   { value: 5, suffix: '', label: 'tracks to pick from' },
 ]
 
@@ -107,17 +107,15 @@ export const SCHEDULE: { day: string; subtitle: string; items: ScheduleItem[] }[
       { time: '13:00', title: 'Lunch', detail: 'Last proper meal before the final push.' },
       { time: '20:00', title: 'Code freeze', detail: '36 hours up. Submissions close, hands off keyboards.' },
       { time: '20:30', title: 'Final judging', detail: 'Judges score technical depth, design, innovation and viability.' },
-      { time: '22:30', title: 'Closing ceremony', detail: 'Winners announced and the ₹2,00,000+ prize pool handed out.' },
+      { time: '22:30', title: 'Closing ceremony', detail: 'Winners announced and the ₹50,000 prize pool handed out.' },
     ],
   },
 ]
 
-// The pool is ₹2L at minimum. If the split changes, keep STATS, MARQUEE, the FAQ,
-// the closing-ceremony line, Home's steps, the prizes page and index.html in step.
 export const PRIZES = [
-  { rank: 'Grand Champion', place: '1st', amount: '₹1,00,000', perks: ['Cash prize', 'Platinum pass', 'Exclusive sponsor goodies'] },
-  { rank: 'Runner-Up', place: '2nd', amount: '₹60,000', perks: ['Cash prize', 'Developer kits', 'Goodies'] },
-  { rank: '2nd Runner-Up', place: '3rd', amount: '₹40,000', perks: ['Cash prize', 'Technical gear', 'Swag'] },
+  { rank: 'Grand Champion', place: '1st', amount: '₹25,000', perks: ['Cash prize', 'Platinum pass', 'Exclusive sponsor goodies'] },
+  { rank: 'Runner-Up', place: '2nd', amount: '₹15,000', perks: ['Cash prize', 'Developer kits', 'Goodies'] },
+  { rank: '2nd Runner-Up', place: '3rd', amount: '₹10,000', perks: ['Cash prize', 'Technical gear', 'Swag'] },
 ]
 
 export const SPECIAL_PRIZES = [
@@ -138,14 +136,14 @@ export const FAQS = [
   { q: 'How is judging done?', a: 'On technical complexity, design and UX, creative innovation, and real-world viability.' },
   { q: 'Is there Wi-Fi and power?', a: 'Yes. The campus has high-speed Wi-Fi with backups and power at every desk.' },
   { q: 'Do I get a certificate?', a: 'Everyone who completes the 36 hours gets an official GDG on Campus GLA University certificate.' },
-  { q: 'What are the prizes?', a: 'A pool of at least ₹2,00,000: ₹1,00,000 for 1st, ₹60,000 for 2nd and ₹40,000 for 3rd, plus special awards for AI, UI/UX and team spirit.' },
+  { q: 'What are the prizes?', a: 'A ₹50,000 pool: ₹25,000 for 1st, ₹15,000 for 2nd and ₹10,000 for 3rd, plus special awards for AI, UI/UX and team spirit.' },
 ]
 
 export const TEAM: { name: string; role: string; href: string; photo?: string }[] = [
   { name: 'Rishabh Chaudhary', role: 'Organiser', href: 'https://www.linkedin.com/in/rishabhc286/', photo: '/team/rishabh.jpg' },
   { name: 'Saksham Kushwaha', role: 'Co-organiser', href: 'https://www.linkedin.com/in/sakshamkushwaha/', photo: '/team/saksham.jpg' },
   { name: 'Krishna Gopal', role: 'OSS Team', href: 'https://github.com/krishnassh', photo: '/team/krishna.jpg' },
-  { name: 'Aakarsh Kashyap', role: 'OSS Lead', href: 'https://github.com/souls-syntax', photo: '/team/aakarsh.jpg' },
+  { name: 'Harsh Dixit', role: 'General Secretary', href: 'https://www.linkedin.com/in/harsh-dixit-g-3006-a1221-r1412g1201i/', photo: '/team/harsh.jpg' },
   { name: 'Ayushman Rai', role: 'PR Head', href: 'https://www.linkedin.com/in/ayushman-rai/', photo: '/team/ayushman.jpg' },
   { name: 'Disha Chaudhary', role: 'Content Head', href: 'https://www.linkedin.com/in/disha-chaudhary-50b148326/' },
   { name: 'Gauri Chaudhary', role: 'Content Head', href: 'https://www.linkedin.com/in/gauriisinghh/', photo: '/team/gauri.jpg' },
@@ -156,4 +154,4 @@ export const TEAM: { name: string; role: string; href: string; photo?: string }[
 // Empty until sponsors are confirmed; the home page shows open slots meanwhile.
 export const SPONSORS: { name: string; href: string }[] = []
 
-export const MARQUEE = ['15–16 FEB 2027', '36 HOURS', '600+ HACKERS', '₹2L+ PRIZE POOL', '5 TRACKS', 'FREE FOOD & STAY', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
+export const MARQUEE = ['15–16 FEB 2027', '36 HOURS', '600+ HACKERS', '₹50K PRIZE POOL', '5 TRACKS', 'FREE FOOD & STAY', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
