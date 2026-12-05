@@ -42,7 +42,7 @@ export const CONTACTS = [
 export const STATS = [
   { value: 36, suffix: ' hrs', label: 'of non-stop building' },
   { value: 600, suffix: '+', label: 'hackers' },
-  { value: 50, prefix: '₹', suffix: 'K', label: 'prize pool' },
+  { value: 2, prefix: '₹', suffix: 'L+', label: 'prize pool' },
   { value: 5, suffix: '', label: 'tracks to pick from' },
 ]
 
@@ -154,4 +154,4 @@ export const TEAM: { name: string; role: string; href: string; photo?: string }[
 // Empty until sponsors are confirmed; the home page shows open slots meanwhile.
 export const SPONSORS: { name: string; href: string }[] = []
 
-export const MARQUEE = ['15–16 FEB 2027', '36 HOURS', '600+ HACKERS', '₹50K PRIZE POOL', '5 TRACKS', 'FREE FOOD & STAY', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
+export const MARQUEE = ['15–16 FEB 2027', '36 HOURS', '600+ HACKERS', '₹2L+ PRIZE POOL', '5 TRACKS', 'FREE FOOD & STAY', 'MENTORS', 'WORKSHOPS', 'STAY FIZZY']
