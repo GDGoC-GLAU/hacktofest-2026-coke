@@ -143,6 +143,7 @@ export const TEAM: { name: string; role: string; href: string; photo?: string }[
   { name: 'Rishabh Chaudhary', role: 'Organiser', href: 'https://www.linkedin.com/in/rishabhc286/', photo: '/team/rishabh.jpg' },
   { name: 'Saksham Kushwaha', role: 'Co-organiser', href: 'https://www.linkedin.com/in/sakshamkushwaha/', photo: '/team/saksham.jpg' },
   { name: 'Krishna Gopal', role: 'OSS Team', href: 'https://github.com/krishnassh', photo: '/team/krishna.jpg' },
+  { name: 'Aakarsh Kashyap', role: 'OSS Lead', href: 'https://github.com/souls-syntax' },
   { name: 'Ayushman Rai', role: 'PR Head', href: 'https://www.linkedin.com/in/ayushman-rai/', photo: '/team/ayushman.jpg' },
   { name: 'Disha Chaudhary', role: 'Content Head', href: 'https://www.linkedin.com/in/disha-chaudhary-50b148326/' },
   { name: 'Gauri Chaudhary', role: 'Content Head', href: 'https://www.linkedin.com/in/gauriisinghh/', photo: '/team/gauri.jpg' },
