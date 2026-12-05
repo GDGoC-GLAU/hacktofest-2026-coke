@@ -107,7 +107,7 @@ export const SCHEDULE: { day: string; subtitle: string; items: ScheduleItem[] }[
       { time: '13:00', title: 'Lunch', detail: 'Last proper meal before the final push.' },
       { time: '20:00', title: 'Code freeze', detail: '36 hours up. Submissions close, hands off keyboards.' },
       { time: '20:30', title: 'Final judging', detail: 'Judges score technical depth, design, innovation and viability.' },
-      { time: '22:30', title: 'Closing ceremony', detail: 'Winners announced and the ₹50,000 prize pool handed out.' },
+      { time: '22:30', title: 'Closing ceremony', detail: 'Winners announced and the ₹2,00,000+ prize pool handed out.' },
     ],
   },
 ]
@@ -136,7 +136,7 @@ export const FAQS = [
   { q: 'How is judging done?', a: 'On technical complexity, design and UX, creative innovation, and real-world viability.' },
   { q: 'Is there Wi-Fi and power?', a: 'Yes. The campus has high-speed Wi-Fi with backups and power at every desk.' },
   { q: 'Do I get a certificate?', a: 'Everyone who completes the 36 hours gets an official GDG on Campus GLA University certificate.' },
-  { q: 'What are the prizes?', a: 'A ₹50,000 pool: ₹25,000 for 1st, ₹15,000 for 2nd and ₹10,000 for 3rd, plus special awards for AI, UI/UX and team spirit.' },
+  { q: 'What are the prizes?', a: 'A pool of at least ₹2,00,000: ₹1,00,000 for 1st, ₹60,000 for 2nd and ₹40,000 for 3rd, plus special awards for AI, UI/UX and team spirit.' },
 ]
 
 export const TEAM: { name: string; role: string; href: string; photo?: string }[] = [
