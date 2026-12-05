@@ -112,6 +112,8 @@ export const SCHEDULE: { day: string; subtitle: string; items: ScheduleItem[] }[
   },
 ]
 
+// The pool is ₹2L at minimum. If the split changes, keep STATS, MARQUEE, the FAQ,
+// the closing-ceremony line, Home's steps, the prizes page and index.html in step.
 export const PRIZES = [
   { rank: 'Grand Champion', place: '1st', amount: '₹1,00,000', perks: ['Cash prize', 'Platinum pass', 'Exclusive sponsor goodies'] },
   { rank: 'Runner-Up', place: '2nd', amount: '₹60,000', perks: ['Cash prize', 'Developer kits', 'Goodies'] },
