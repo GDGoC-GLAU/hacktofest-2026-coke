@@ -59,6 +59,8 @@ export default function Home() {
         </div>
       </section>
 
+      <SkyDive sentence="Crack it open on 15 Feb" />
+
       <StepsRoll steps={STEPS} title="How it works" />
 
       <section className="section tracks-head" id="tracks">
@@ -71,8 +73,6 @@ export default function Home() {
       <ShakeStage />
 
       <Fridge />
-
-      <SkyDive sentence="Crack it open on 15 Feb" />
 
       <section className="section" id="sponsors">
         <SectionHeading title="Sponsors" sub="Want your brand in front of 600+ builders? Reach out." />
