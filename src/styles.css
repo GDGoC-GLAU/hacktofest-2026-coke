@@ -1633,7 +1633,8 @@ section[id] {
   font-family: var(--display);
   font-stretch: 62%;
   font-weight: 900;
-  font-size: clamp(80px, 10vw, 150px);
+  /* sized for the widest amount, ₹1,00,000 */
+  font-size: clamp(64px, 8vw, 124px);
   line-height: 0.85;
 }
 .fridge-rank {
